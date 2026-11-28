@@ -48,7 +48,7 @@ abstractions to concrete implementations and initializes the application before 
 (see [ADR-0003](0003-use-bootstrap-composition-root-with-manual-wiring.md)). `bootstrap` is not a
 feature slice and is the only place allowed to depend on all slices, their layers (including
 `infrastructure`) and `shared`. No slice depends on `bootstrap`. The connection to the SQLite
-history database (see [ADR-0007](0007-use-node-sqlite-for-backup-history.md)) also lives in
+history database (see [ADR-0007](0007-use-drizzle-orm-with-node-sqlite-for-backup-history.md)) also lives in
 `bootstrap`, because it is created once at startup and shared by all slices; slice repositories
 receive the connection from `bootstrap` through their constructors and never import it.
 `shared/presentation/bin/run.js` is only the launcher that starts oclif.

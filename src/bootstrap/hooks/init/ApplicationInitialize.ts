@@ -1,9 +1,9 @@
 import type { Hook } from '@oclif/core';
-import { AppDataSource } from '../../../shared/infrastructure/config/data-source.js';
+import { dataSource } from '../../../shared/infrastructure/persistance/config/data-source.js';
 
 const hook: Hook<'init'> = async function () {
-  await AppDataSource.initialize();
-  await AppDataSource.runMigrations();
+  dataSource.initialize();
+  dataSource.runMigrations();
 };
 
 export default hook;

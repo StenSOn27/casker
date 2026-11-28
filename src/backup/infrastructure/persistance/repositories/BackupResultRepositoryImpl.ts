@@ -1,32 +1,40 @@
-import { BackupResult, type Status } from '../../../domain/entities/BackupResult.js';
-import { BackupResultRepository } from '../../../domain/repositories/BackupResultRepository.js';
-import { AppDataSource } from '../../../../shared/infrastructure/config/data-source.js';
-import { BackupResultModel } from '../entities/BackupResultModel.js';
-import { BackupResultMapper } from '../mappers/BackupResultMapper.js';
+import { and, desc, eq } from 'drizzle-orm';
 import type { DriverType } from '../../../../shared/domain/value-objects/ConnectionConfig.js';
+import type { Database } from '../../../../shared/infrastructure/persistance/config/data-source.js';
+import type { BackupResult, Status } from '../../../domain/entities/BackupResult.js';
+import { BackupResultRepository } from '../../../domain/repositories/BackupResultRepository.js';
+import { backupResultModel } from '../entities/BackupResultModel.js';
+import { BackupResultMapper } from '../mappers/BackupResultMapper.js';
 
 export class BackupResultRepositoryImpl extends BackupResultRepository {
+  constructor(private readonly db: Database) {
+    super();
+  }
+
   async create(result: BackupResult): Promise<string> {
-    const resultOrm = BackupResultMapper.toOrm(result);
-    await AppDataSource.manager.save(resultOrm);
-    return resultOrm.id;
+    const row = BackupResultMapper.toPersistence(result);
+    await this.db.insert(backupResultModel).values(row);
+    return row.id;
   }
 
   async getAll(): Promise<BackupResult[]> {
-    const models = await AppDataSource.manager.find(BackupResultModel);
-    return models.map((model) => BackupResultMapper.toDomain(model));
+    const rows = await this.db.select().from(backupResultModel);
+    return rows.map((row) => BackupResultMapper.toDomain(row));
   }
 
   async find(limit: number, status?: Status, driverType?: DriverType): Promise<BackupResult[]> {
-    const models = await AppDataSource.manager.find(BackupResultModel, {
-      where: {
-        ...(status !== undefined ? { status } : {}),
-        ...(driverType !== undefined ? { driverType } : {}),
-      },
-      order: { created_at: 'DESC' },
-      take: limit,
-    });
+    const rows = await this.db
+      .select()
+      .from(backupResultModel)
+      .where(
+        and(
+          status !== undefined ? eq(backupResultModel.status, status) : undefined,
+          driverType !== undefined ? eq(backupResultModel.driverType, driverType) : undefined,
+        ),
+      )
+      .orderBy(desc(backupResultModel.createdAt))
+      .limit(limit);
 
-    return models.map((model) => BackupResultMapper.toDomain(model));
+    return rows.map((row) => BackupResultMapper.toDomain(row));
   }
 }
