@@ -1,28 +1,14 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
 
-@Entity()
-export class BackupResultModel {
-  @PrimaryGeneratedColumn('uuid')
-  id!: string;
+export const backupResultModel = sqliteTable('backup_result', {
+  id: text('id').primaryKey(),
+  driverType: text('driverType').notNull(),
+  filePath: text('filePath').notNull(),
+  sizeBytes: integer('sizeBytes', { mode: 'number' }).notNull(),
+  status: text('status').notNull(),
+  name: text('name').notNull(),
+  errorMessage: text('errorMessage'),
+  createdAt: text('created_at').notNull(),
+});
 
-  @Column({ type: 'varchar' })
-  driverType!: string;
-
-  @Column({ type: 'varchar' })
-  filePath!: string;
-
-  @Column({ type: 'bigint' })
-  sizeBytes!: number;
-
-  @Column({ type: 'varchar' })
-  status!: string;
-
-  @Column({ type: 'varchar' })
-  name!: string;
-
-  @Column({ type: 'varchar', nullable: true })
-  errorMessage?: string | undefined;
-
-  @CreateDateColumn({ type: 'datetime' })
-  created_at!: Date;
-}
+export type BackupResultRow = typeof backupResultModel.$inferSelect;
