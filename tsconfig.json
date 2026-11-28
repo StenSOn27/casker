@@ -41,9 +41,13 @@
     "skipLibCheck": true,
     "strictPropertyInitialization": true,
     "moduleResolution": "nodenext",
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "allowJs": true
   },
-  "exclude": ["eslint.config.mts", "node_modules", "dist", "commitlint.config.js"]
+  "exclude": [
+    "src/shared/infrastructure/persistance/config/drizzle.config.ts",
+    "eslint.config.mts",
+    "node_modules",
+    "dist",
+    "commitlint.config.js"
+  ]
 }
