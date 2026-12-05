@@ -48,6 +48,9 @@
     "eslint.config.mts",
     "node_modules",
     "dist",
+    "coverage",
+    "tests",
+    "vitest.config.ts",
     "commitlint.config.js"
   ]
 }
