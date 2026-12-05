@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PostgresBackupCommandBuilder } from '../../src/backup/infrastructure/builders/PostgresBackupCommandBuilder.js';
-import { pgConnection } from '../support/fixtures.js';
+import { PostgresBackupCommandBuilder } from '../../../src/backup/infrastructure/builders/PostgresBackupCommandBuilder.js';
+import { pgConnection } from '../../support/fixtures.js';
 
 // FR-7: pg_dump -h <host> -p <port> -U <username> -d <database> -Fc, stdout -> backup file
 describe('PostgresBackupCommandBuilder', () => {

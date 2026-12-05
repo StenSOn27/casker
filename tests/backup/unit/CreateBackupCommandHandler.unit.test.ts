@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CreateBackupCommandHandler } from '../../src/backup/application/commands/CreateBackupCommandHandler.js';
-import type { CreateBackupCommand } from '../../src/backup/application/commands/CreateBackupCommand.js';
-import { BackupResult } from '../../src/backup/domain/entities/BackupResult.js';
-import { BackupFailedError } from '../../src/backup/domain/errors/BackupFailedError.js';
-import { BackupEngineFactory } from '../../src/backup/domain/factories/BackupEngineFactory.js';
-import type { BackupEngine } from '../../src/backup/domain/interfaces/BackupEngine.js';
-import { UnsupportedDatabaseError } from '../../src/shared/domain/errors/DatabaseErrors.js';
-import type { CommandExecutorFactory } from '../../src/shared/domain/factories/CommandExecutorFactory.js';
-import type { CommandExecutor } from '../../src/shared/domain/interfaces/CommandExecutor.js';
-import { InMemoryBackupRepository, pgConnection } from '../support/fixtures.js';
+import { CreateBackupCommandHandler } from '../../../src/backup/application/commands/CreateBackupCommandHandler.js';
+import type { CreateBackupCommand } from '../../../src/backup/application/commands/CreateBackupCommand.js';
+import { BackupResult } from '../../../src/backup/domain/entities/BackupResult.js';
+import { BackupFailedError } from '../../../src/backup/domain/errors/BackupFailedError.js';
+import { BackupEngineFactory } from '../../../src/backup/domain/factories/BackupEngineFactory.js';
+import type { BackupEngine } from '../../../src/backup/domain/interfaces/BackupEngine.js';
+import { UnsupportedDatabaseError } from '../../../src/shared/domain/errors/DatabaseErrors.js';
+import type { CommandExecutorFactory } from '../../../src/shared/domain/factories/CommandExecutorFactory.js';
+import type { CommandExecutor } from '../../../src/shared/domain/interfaces/CommandExecutor.js';
+import { InMemoryBackupRepository, pgConnection } from '../../support/fixtures.js';
 
 class FakeEngineFactory extends BackupEngineFactory {
   readonly backup = vi.fn<(config: unknown, outputDir: string) => Promise<BackupResult>>();

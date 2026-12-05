@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DatabaseConnectionConfig } from '../../src/shared/domain/value-objects/ConnectionConfig.js';
-import { pgConnection } from '../support/fixtures.js';
+import { DatabaseConnectionConfig } from '../../../src/shared/domain/value-objects/ConnectionConfig.js';
+import { pgConnection } from '../../support/fixtures.js';
 
 describe('DatabaseConnectionConfig.create', () => {
   it('accepts a valid connection and exposes its props', () => {

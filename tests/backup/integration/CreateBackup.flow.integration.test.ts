@@ -3,23 +3,23 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CreateBackupCommandHandler } from '../../src/backup/application/commands/CreateBackupCommandHandler.js';
-import type { CreateBackupCommand } from '../../src/backup/application/commands/CreateBackupCommand.js';
-import { ListBackupQueryHandler } from '../../src/backup/application/queries/ListBackupQueryHandler.js';
-import { BackupFailedError } from '../../src/backup/domain/errors/BackupFailedError.js';
-import { BackupEngineFactory } from '../../src/backup/domain/factories/BackupEngineFactory.js';
-import type { BackupEngine } from '../../src/backup/domain/interfaces/BackupEngine.js';
-import { BackupEngineImpl } from '../../src/backup/infrastructure/engines/BackupEngineImpl.js';
-import { BackupResultRepositoryImpl } from '../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
-import { CommandExecutorFactoryImpl } from '../../src/shared/infrastructure/factories/CommandExecutorFactoryImpl.js';
-import { DataSource } from '../../src/shared/infrastructure/persistance/config/data-source.js';
-import type { CommandExecutor } from '../../src/shared/domain/interfaces/CommandExecutor.js';
+import { CreateBackupCommandHandler } from '../../../src/backup/application/commands/CreateBackupCommandHandler.js';
+import type { CreateBackupCommand } from '../../../src/backup/application/commands/CreateBackupCommand.js';
+import { ListBackupQueryHandler } from '../../../src/backup/application/queries/ListBackupQueryHandler.js';
+import { BackupFailedError } from '../../../src/backup/domain/errors/BackupFailedError.js';
+import { BackupEngineFactory } from '../../../src/backup/domain/factories/BackupEngineFactory.js';
+import type { BackupEngine } from '../../../src/backup/domain/interfaces/BackupEngine.js';
+import { BackupEngineImpl } from '../../../src/backup/infrastructure/engines/BackupEngineImpl.js';
+import { BackupResultRepositoryImpl } from '../../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
+import { CommandExecutorFactoryImpl } from '../../../src/shared/infrastructure/factories/CommandExecutorFactoryImpl.js';
+import { DataSource } from '../../../src/shared/infrastructure/persistance/config/data-source.js';
+import type { CommandExecutor } from '../../../src/shared/domain/interfaces/CommandExecutor.js';
 import {
   NodeScriptBackupBuilder,
   makeTempDir,
   pgConnection,
   removeDir,
-} from '../support/fixtures.js';
+} from '../../support/fixtures.js';
 
 /** Real engine, but running `node -e <script>` instead of pg_dump. */
 class ScriptEngineFactory extends BackupEngineFactory {

@@ -1,8 +1,8 @@
 import { Config } from '@oclif/core';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { CreateBackupCommand } from '../../src/backup/application/commands/CreateBackupCommand.js';
-import CreateBackupCliCommand from '../../src/backup/presentation/cli/CreateBackupCliCommand.js';
-import type { Handler } from '../../src/shared/application/handlers/Handler.js';
+import type { CreateBackupCommand } from '../../../src/backup/application/commands/CreateBackupCommand.js';
+import CreateBackupCliCommand from '../../../src/backup/presentation/cli/CreateBackupCliCommand.js';
+import type { Handler } from '../../../src/shared/application/handlers/Handler.js';
 
 let config: Config;
 

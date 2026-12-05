@@ -1,11 +1,11 @@
 import { writeFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
-import { BackupEngineFactoryImpl } from '../../src/backup/infrastructure/factories/BackupEngineFactoryImpl.js';
-import { UnsupportedDatabaseError } from '../../src/shared/domain/errors/DatabaseErrors.js';
-import { CommandExecutor } from '../../src/shared/domain/interfaces/CommandExecutor.js';
-import type { CommandSpec } from '../../src/shared/domain/interfaces/CommandExecutor.js';
-import type { DriverType } from '../../src/shared/domain/value-objects/ConnectionConfig.js';
-import { makeTempDir, pgConnection, removeDir } from '../support/fixtures.js';
+import { BackupEngineFactoryImpl } from '../../../src/backup/infrastructure/factories/BackupEngineFactoryImpl.js';
+import { UnsupportedDatabaseError } from '../../../src/shared/domain/errors/DatabaseErrors.js';
+import { CommandExecutor } from '../../../src/shared/domain/interfaces/CommandExecutor.js';
+import type { CommandSpec } from '../../../src/shared/domain/interfaces/CommandExecutor.js';
+import type { DriverType } from '../../../src/shared/domain/value-objects/ConnectionConfig.js';
+import { makeTempDir, pgConnection, removeDir } from '../../support/fixtures.js';
 
 /** Pretends to be the native tool: records the command and "writes" the dump. */
 class RecordingExecutor extends CommandExecutor {

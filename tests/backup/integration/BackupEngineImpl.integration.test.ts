@@ -2,15 +2,15 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BackupFailedError } from '../../src/backup/domain/errors/BackupFailedError.js';
-import { BackupEngineImpl } from '../../src/backup/infrastructure/engines/BackupEngineImpl.js';
-import { LocalCommandExecutor } from '../../src/shared/infrastructure/executors/LocalCommandExecutor.js';
+import { BackupFailedError } from '../../../src/backup/domain/errors/BackupFailedError.js';
+import { BackupEngineImpl } from '../../../src/backup/infrastructure/engines/BackupEngineImpl.js';
+import { LocalCommandExecutor } from '../../../src/shared/infrastructure/executors/LocalCommandExecutor.js';
 import {
   NodeScriptBackupBuilder,
   makeTempDir,
   pgConnection,
   removeDir,
-} from '../support/fixtures.js';
+} from '../../support/fixtures.js';
 
 const engineFor = (script: string, bin?: string) =>
   new BackupEngineImpl(new LocalCommandExecutor(), new NodeScriptBackupBuilder(script, bin));
