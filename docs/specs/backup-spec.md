@@ -35,7 +35,7 @@ Creating a database backup normally means remembering the right native tool, its
 ## 5. Functional Requirements
 
 - **FR-1:** The command is `casker backup` and accepts the flags listed in section 7.
-- **FR-2:** The flags `type`, `host`, `port`, `username`, `password`, `database` and `execution` are required.
+- **FR-2:** The flags `type`, `host`, `port`, `username`, `database` and `execution` are required. The flag `password` is optional.
 - **FR-3:** The flag `container` is required when `execution` is `docker`, and is used as the container name for `docker exec`.
 - **FR-4:** The output directory is taken from `-o`; if omitted, it defaults to `./backups`. The directory (including parents) is created if it does not exist.
 - **FR-5:** The backup file is named `<type>-<database>-<ISO timestamp>.dump`, where `:` and `.` in the timestamp are replaced by `-`. Example: `postgresql-shop-2026-11-24T12-00-00-000Z.dump`.
@@ -55,7 +55,7 @@ Creating a database backup normally means remembering the right native tool, its
 ## 7. Interface / API
 
 ```
-casker backup -t <type> -h <host> -p <port> -U <username> -P <password> \
+casker backup -t <type> -h <host> -p <port> -U <username> [-P <password>] \
               -d <database> -e <local|docker> [-c <container>] [-o <outputDir>]
 ```
 
@@ -65,7 +65,7 @@ casker backup -t <type> -h <host> -p <port> -U <username> -P <password> \
 | `--host`      | `-h`  | yes                   | -           | Database host                  |
 | `--port`      | `-p`  | yes                   | -           | Database port (integer)        |
 | `--username`  | `-U`  | yes                   | -           | Database user                  |
-| `--password`  | `-P`  | yes                   | -           | Database password              |
+| `--password`  | `-P`  | no                    | -           | Database password              |
 | `--database`  | `-d`  | yes                   | -           | Database name                  |
 | `--execution` | `-e`  | yes                   | -           | Execution target               |
 | `--container` | `-c`  | if `-e docker`        | -           | Docker container name          |
@@ -147,5 +147,5 @@ There are currently no automated tests in the project. Suggested coverage:
 
 Found while writing this spec from the current code; they describe gaps, not intended behavior:
 
-- **Password is not passed to the tool.** `--password` is required and is part of the connection, but `PostgresBackupCommandBuilder` sets `env: {}`, so `pg_dump` never receives `PGPASSWORD`. A backup of a server that requires a password will fail unless the password is supplied some other way. Should the builder set `PGPASSWORD`? (For `docker exec`, `env` is not forwarded into the container either, so `-e PGPASSWORD=...` would be needed in the `docker exec` arguments.)
+- **Password is not passed to the tool.** `--password` is optional and is part of the connection, but `PostgresBackupCommandBuilder` sets `env: {}`, so `pg_dump` never receives `PGPASSWORD`. A backup of a server that requires a password will fail unless the password is supplied some other way. Should the builder set `PGPASSWORD`? (For `docker exec`, `env` is not forwarded into the container either, so `-e PGPASSWORD=...` would be needed in the `docker exec` arguments.)
 - **`mysql` is accepted by the type system** (`MySqlConnectionProps`) but has no builder yet. Should unsupported types fail with a clear, dedicated error message?
