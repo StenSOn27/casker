@@ -9,7 +9,7 @@ export interface PostgresConnectionProps extends ValueObjectProps {
   port: number;
   database: string;
   username: string;
-  password: string;
+  password: string | undefined;
 }
 
 export interface MySqlConnectionProps extends ValueObjectProps {
@@ -18,7 +18,7 @@ export interface MySqlConnectionProps extends ValueObjectProps {
   port: number;
   database: string;
   username: string;
-  password: string;
+  password: string | undefined;
 }
 
 export type DatabaseConnectionProps = PostgresConnectionProps | MySqlConnectionProps;

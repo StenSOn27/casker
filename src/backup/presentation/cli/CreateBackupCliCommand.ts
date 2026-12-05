@@ -14,7 +14,7 @@ const flags = {
   host: Flags.string({ char: 'h', description: 'Database host', required: true }),
   port: Flags.integer({ char: 'p', description: 'Database port', required: true }),
   username: Flags.string({ char: 'U', description: 'Database username', required: true }),
-  password: Flags.string({ char: 'P', description: 'Database password', required: true }),
+  password: Flags.string({ char: 'P', description: 'Database password' }),
   database: Flags.string({ char: 'd', description: 'Database name', required: true }),
   execution: Flags.custom<ExecutionTarget['mode']>({
     char: 'e',
