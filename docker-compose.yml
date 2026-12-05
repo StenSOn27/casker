@@ -1,0 +1,41 @@
+# Isolated databases for automated tests.
+# Uses its own project name, TEST_* variables and non-default ports, so it never
+# collides with local databases. Always run with the test env file:
+#   docker compose --env-file .env.test up -d --wait   (see `npm run test:db:up`)
+name: casker-test
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${TEST_PG_USER:?set in .env.test}
+      POSTGRES_PASSWORD: ${TEST_PG_PASSWORD:?set in .env.test}
+      POSTGRES_DB: ${TEST_PG_DATABASE:?set in .env.test}
+    ports: ['127.0.0.1:${TEST_PG_PORT:?set in .env.test}:5432']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${TEST_MARIADB_PASSWORD:?set in .env.test}
+      MARIADB_DATABASE: ${TEST_MARIADB_DATABASE:?set in .env.test}
+    ports: ['127.0.0.1:${TEST_MARIADB_PORT:?set in .env.test}:3306']
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TEST_MYSQL_PASSWORD:?set in .env.test}
+      MYSQL_DATABASE: ${TEST_MYSQL_DATABASE:?set in .env.test}
+    ports: ['127.0.0.1:${TEST_MYSQL_PORT:?set in .env.test}:3306']
+
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${TEST_MONGO_USER:?set in .env.test}
+      MONGO_INITDB_ROOT_PASSWORD: ${TEST_MONGO_PASSWORD:?set in .env.test}
+    ports: ['127.0.0.1:${TEST_MONGO_PORT:?set in .env.test}:27017']
