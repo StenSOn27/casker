@@ -20,7 +20,7 @@ describe('DatabaseConnectionConfig.create', () => {
       );
     });
 
-    // KNOWN DEFECT: port is not validated as an integer. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-03): port is not validated as an integer. Remove `.fails` once fixed.
     it.fails.each([NaN, 1.5])('rejects the non-valid number %s', (port) => {
       expect(() => DatabaseConnectionConfig.create(pgConnection({ port }))).toThrow();
     });

@@ -128,7 +128,7 @@ describe('casker backup (CLI flags)', () => {
   });
 
   describe('docker execution', () => {
-    // KNOWN DEFECT: the `container` constraint never requires the flag. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-04): the `container` constraint never requires the flag. Remove `.fails` once fixed.
     it.fails('rejects -e docker without -c (acceptance criterion)', async () => {
       const { handle, outcome } = await runBackup(withFlag('-e', 'docker'));
 
@@ -152,7 +152,7 @@ describe('casker backup (CLI flags)', () => {
       expect(handle.mock.calls[0]?.[0].connection.port).toBe(Number(port));
     });
 
-    // KNOWN DEFECT: port range is not validated (DatabaseConnectionConfig is unused). Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-03): port range is not validated (DatabaseConnectionConfig is unused). Remove `.fails` once fixed.
     it.fails.each(['0', '65536', '-1', '99999'])(
       'rejects port %s and runs nothing',
       async (port) => {
@@ -172,7 +172,7 @@ describe('casker backup (CLI flags)', () => {
   });
 
   describe('empty and blank values', () => {
-    // KNOWN DEFECT: blank host is not validated. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-03): blank host is not validated. Remove `.fails` once fixed.
     it.fails.each(['', ' ', '   '])('rejects host %j and runs nothing', async (host) => {
       const { handle, outcome } = await runBackup(withFlag('-h', host));
 
@@ -180,7 +180,7 @@ describe('casker backup (CLI flags)', () => {
       expect(handle).not.toHaveBeenCalled();
     });
 
-    // KNOWN DEFECT: blank database name is not validated. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-03): blank database name is not validated. Remove `.fails` once fixed.
     it.fails.each(['', ' ', '   '])(
       'rejects database name %j and runs nothing',
       async (database) => {
@@ -193,7 +193,7 @@ describe('casker backup (CLI flags)', () => {
   });
 
   describe('flag values outside the supported set', () => {
-    // KNOWN DEFECT: flag values are not restricted to the supported set. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-05): flag values are not restricted to the supported set. Remove `.fails` once fixed.
     it.fails('rejects an unknown execution target and runs nothing', async () => {
       const { handle, outcome } = await runBackup(withFlag('-e', 'kubernetes'));
 
@@ -201,7 +201,7 @@ describe('casker backup (CLI flags)', () => {
       expect(handle).not.toHaveBeenCalled();
     });
 
-    // KNOWN DEFECT: flag values are not restricted to the supported set. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-05): flag values are not restricted to the supported set. Remove `.fails` once fixed.
     it.fails('rejects an unknown database type and runs nothing', async () => {
       const { handle, outcome } = await runBackup(withFlag('-t', 'oracle'));
 

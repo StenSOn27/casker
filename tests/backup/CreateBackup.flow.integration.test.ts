@@ -110,7 +110,7 @@ describe('create backup: handler + engine + real history (sqlite)', () => {
     expect(history[0]?.getFilePath()).toContain(dir);
   });
 
-  // KNOWN DEFECT (G2): the catch block deletes the pre-existing file. Remove `.fails` once fixed.
+  // KNOWN DEFECT (audit A-02): the catch block deletes the pre-existing file. Remove `.fails` once fixed.
   it.fails(
     'a failed attempt is recorded, the existing backup with the same name stays intact',
     async () => {

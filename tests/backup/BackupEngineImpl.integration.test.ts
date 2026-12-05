@@ -140,7 +140,7 @@ describe('BackupEngineImpl (real fs, real process)', () => {
       );
     });
 
-    // KNOWN DEFECT (G2): the catch block deletes the pre-existing file. Remove `.fails` once fixed.
+    // KNOWN DEFECT (audit A-02): the catch block deletes the pre-existing file. Remove `.fails` once fixed.
     it.fails('leaves the existing backup untouched', async () => {
       const existing = await seedExistingBackup();
 
