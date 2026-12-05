@@ -1,6 +1,6 @@
 import os from 'node:os';
 import path from 'node:path';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
 
 // Tests must never touch the developer's real casker history (sqlite) or
@@ -38,8 +38,18 @@ export default defineConfig({
         test: {
           name: 'integration',
           include: ['tests/**/*.integration.test.ts'],
+          // tests that need the docker databases live in the integration-db project
+          exclude: [...configDefaults.exclude, 'tests/**/*.db.integration.test.ts'],
           testTimeout: 30_000,
           hookTimeout: 60_000,
+        },
+      },
+      {
+        test: {
+          name: 'integration-db',
+          include: ['tests/**/*.db.integration.test.ts'],
+          testTimeout: 60_000,
+          hookTimeout: 120_000,
         },
       },
       {
