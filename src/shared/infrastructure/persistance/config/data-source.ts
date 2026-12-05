@@ -18,7 +18,7 @@ export class DataSource {
   initialize(): void {
     if (this.db) return;
 
-    const dataDir = envPaths('casker', { suffix: '' }).data;
+    const dataDir = process.env['CASKER_DATA_DIR'] ?? envPaths('casker', { suffix: '' }).data;
     mkdirSync(dataDir, { recursive: true });
 
     const client = new DatabaseSync(path.join(dataDir, 'casker.db'));
