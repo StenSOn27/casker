@@ -20,6 +20,7 @@ import {
   pgConnection,
   removeDir,
 } from '../../support/fixtures.js';
+import { MIGRATIONS_DIR } from '../../../src/bootstrap/hooks/init/ApplicationInitialize.js';
 
 /** Real engine, but running `node -e <script>` instead of pg_dump. */
 class ScriptEngineFactory extends BackupEngineFactory {
@@ -44,7 +45,7 @@ describe('create backup: handler + engine + real history (sqlite)', () => {
     process.env['CASKER_DATA_DIR'] = dataDir;
     dataSource = new DataSource();
     dataSource.initialize();
-    dataSource.runMigrations();
+    dataSource.runMigrations(MIGRATIONS_DIR);
     repository = new BackupResultRepositoryImpl(dataSource.getDatabase());
   });
 
