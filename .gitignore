@@ -148,3 +148,6 @@ vite.config.ts.timestamp-*
 backups/
 casker
 notes.md
+# stryker temp files
+.stryker-tmp
+reports/
