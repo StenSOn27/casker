@@ -142,7 +142,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
-.husky
+# .husky
 
 # Internal files
 backups/
