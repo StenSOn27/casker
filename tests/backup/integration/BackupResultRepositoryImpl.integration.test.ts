@@ -126,8 +126,7 @@ describe('BackupResultRepositoryImpl (real sqlite + migrations)', () => {
       expect(await repository.getAll()).toHaveLength(25);
     });
 
-    // KNOWN DEFECT (audit A-06): getAll has no ORDER BY (backup-list-spec FR-7). Remove `.fails` once fixed.
-    it.fails('returns the newest entry first', async () => {
+    it('returns the newest entry first', async () => {
       await repository.create(entry('old', 1));
       await repository.create(entry('mid', 2));
       await repository.create(entry('new', 3));
