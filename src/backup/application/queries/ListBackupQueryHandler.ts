@@ -11,7 +11,7 @@ export class ListBackupQueryHandler implements QueryHandler<ListBackupQuery, Bac
 
   async handle(query: ListBackupQuery): Promise<BackupListItem[]> {
     const backupResults = query.all
-      ? await this.repository.getAll()
+      ? await this.repository.getAll(query.status, query.driver)
       : await this.repository.find(query.limit, query.status, query.driver);
 
     return backupResults.map((r) => ({
