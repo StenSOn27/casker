@@ -27,8 +27,17 @@ export class BackupResultRepositoryImpl extends BackupResultRepository {
     return row.id;
   }
 
-  async getAll(): Promise<BackupResult[]> {
-    const rows = await this.db.select().from(backupResultModel);
+  async getAll(status?: Status, driver?: DriverType): Promise<BackupResult[]> {
+    const rows = await this.db
+      .select()
+      .from(backupResultModel)
+      .where(
+        and(
+          status !== undefined ? eq(backupResultModel.status, status) : undefined,
+          driver !== undefined ? eq(backupResultModel.driverType, driver) : undefined,
+        ),
+      )
+      .orderBy(desc(backupResultModel.createdAt));
     return rows.map((row) => BackupResultMapper.toDomain(row));
   }
 
