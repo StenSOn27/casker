@@ -55,11 +55,11 @@ export default defineConfig({
       {
         test: {
           name: 'e2e',
+          globalSetup: ['tests/support/buildCli.ts'],
           include: ['tests/**/*.e2e.test.ts'],
           testTimeout: 60_000,
           hookTimeout: 120_000,
-          // E2E runs the real CLI against real databases — keep it serial
-          fileParallelism: false,
+          fileParallelism: true,
         },
       },
     ],

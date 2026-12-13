@@ -46,6 +46,7 @@
   "exclude": [
     "src/shared/infrastructure/persistance/config/drizzle.config.ts",
     "eslint.config.mts",
+    "vitest.stryker.config.ts",
     "node_modules",
     "dist",
     "coverage",
