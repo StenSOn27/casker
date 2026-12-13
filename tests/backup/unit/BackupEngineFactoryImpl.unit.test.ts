@@ -21,7 +21,10 @@ describe('BackupEngineFactoryImpl', () => {
     const dir = await makeTempDir();
     try {
       const executor = new RecordingExecutor();
-      const engine = await new BackupEngineFactoryImpl().create('postgresql', executor);
+      const engine = await new BackupEngineFactoryImpl({ log: () => {} }).create(
+        'postgresql',
+        executor,
+      );
 
       await engine.backup(pgConnection(), dir);
 
@@ -34,19 +37,22 @@ describe('BackupEngineFactoryImpl', () => {
 
   it('rejects mysql, which has no backup builder yet', async () => {
     await expect(
-      new BackupEngineFactoryImpl().create('mysql', new RecordingExecutor()),
+      new BackupEngineFactoryImpl({ log: () => {} }).create('mysql', new RecordingExecutor()),
     ).rejects.toThrow(UnsupportedDatabaseError);
   });
 
   it('names the unsupported type in the error message', async () => {
     await expect(
-      new BackupEngineFactoryImpl().create('mysql', new RecordingExecutor()),
+      new BackupEngineFactoryImpl({ log: () => {} }).create('mysql', new RecordingExecutor()),
     ).rejects.toThrow('Unsupported database type: mysql');
   });
 
   it('rejects a type that does not exist at all', async () => {
     await expect(
-      new BackupEngineFactoryImpl().create('oracle' as DriverType, new RecordingExecutor()),
+      new BackupEngineFactoryImpl({ log: () => {} }).create(
+        'oracle' as DriverType,
+        new RecordingExecutor(),
+      ),
     ).rejects.toThrow('Unsupported database type: oracle');
   });
 });

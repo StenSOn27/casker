@@ -5,29 +5,36 @@ import type { CreateBackupCommand } from './CreateBackupCommand.js';
 import { BackupResult } from '../../domain/entities/BackupResult.js';
 import { BackupFailedError } from '../../domain/errors/BackupFailedError.js';
 import type { BackupEngineFactory } from '../../domain/factories/BackupEngineFactory.js';
+import type { Logger } from '../../../shared/domain/interfaces/Logger.js';
 
 export class CreateBackupCommandHandler implements CommandHandler<CreateBackupCommand, string> {
   private repository: BackupResultRepository;
   private engineFactory: BackupEngineFactory;
   private executorFactory: CommandExecutorFactory;
+  private logger: Logger;
 
   constructor(
     repository: BackupResultRepository,
     engineFactory: BackupEngineFactory,
     executorFactory: CommandExecutorFactory,
+    logger: Logger,
   ) {
     this.repository = repository;
     this.engineFactory = engineFactory;
     this.executorFactory = executorFactory;
+    this.logger = logger;
   }
 
   async handle(command: CreateBackupCommand): Promise<string> {
+    this.logger.log(`backup started db=${command.connection.database}`);
+
     const executor = await this.executorFactory.create(command.execution);
     const backupEngine = await this.engineFactory.create(command.connection.type, executor);
 
     try {
       const backupResult = await backupEngine.backup(command.connection, command.outputDir);
       await this.repository.create(backupResult);
+      this.logger.log(`backup saved status=success id=${backupResult.getId()}`);
       return backupResult.getId();
     } catch (err) {
       if (err instanceof BackupFailedError) {
@@ -39,6 +46,7 @@ export class CreateBackupCommandHandler implements CommandHandler<CreateBackupCo
             err.reason,
           ),
         );
+        this.logger.log(`backup saved status=failed reason=${err.reason}`);
       }
       throw err;
     }

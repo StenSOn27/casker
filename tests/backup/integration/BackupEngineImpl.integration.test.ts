@@ -13,7 +13,9 @@ import {
 } from '../../support/fixtures.js';
 
 const engineFor = (script: string, bin?: string) =>
-  new BackupEngineImpl(new LocalCommandExecutor(), new NodeScriptBackupBuilder(script, bin));
+  new BackupEngineImpl(new LocalCommandExecutor(), new NodeScriptBackupBuilder(script, bin), {
+    log: () => {},
+  });
 
 const writes = (text: string) => `process.stdout.write(${JSON.stringify(text)})`;
 

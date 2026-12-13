@@ -5,12 +5,14 @@ import type { CommandHandler } from '../../../shared/application/handlers/Comman
 import type { CommandExecutorFactory } from '../../../shared/domain/factories/CommandExecutorFactory.js';
 import type { CreateBackupCommand } from '../../../backup/application/commands/CreateBackupCommand.js';
 import { dataSource } from '../../hooks/init/ApplicationInitialize.js';
+import { LoggerImpl } from '../../../shared/infrastructure/logger/LoggerImpl.js';
 
 export function composeCreateBackupHandler(
   executorFactory: CommandExecutorFactory,
 ): CommandHandler<CreateBackupCommand, string> {
-  const repository = new BackupResultRepositoryImpl(dataSource.getDatabase());
-  const engineFactory = new BackupEngineFactoryImpl();
+  const logger = new LoggerImpl();
+  const repository = new BackupResultRepositoryImpl(dataSource.getDatabase(), logger);
+  const engineFactory = new BackupEngineFactoryImpl(logger);
 
-  return new CreateBackupCommandHandler(repository, engineFactory, executorFactory);
+  return new CreateBackupCommandHandler(repository, engineFactory, executorFactory, logger);
 }

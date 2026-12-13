@@ -27,7 +27,9 @@ function setup() {
   const engineFactory = new FakeEngineFactory();
   const executor = { execute: vi.fn() } as unknown as CommandExecutor;
   const executorFactory: CommandExecutorFactory = { create: vi.fn(async () => executor) };
-  const handler = new CreateBackupCommandHandler(repository, engineFactory, executorFactory);
+  const handler = new CreateBackupCommandHandler(repository, engineFactory, executorFactory, {
+    log: () => {},
+  });
   return { repository, engineFactory, executor, executorFactory, handler };
 }
 
