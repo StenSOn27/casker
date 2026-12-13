@@ -20,7 +20,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node -e \"fs.cpSync('src/backup/infrastructure/persistance/migrations','dist/backup/infrastructure/persistance/migrations',{recursive:true,filter:(s)=>!s.endsWith('.ts')&&!s.endsWith('snapshot.json')})\"",
-    "db:generate": "drizzle-kit generate --config src/shared/infrastructure/persistance/config/drizzle.config.ts"
+    "db:generate": "drizzle-kit generate --config src/bootstrap/drizzle.config.ts"
   },
   "repository": {
     "type": "git",
