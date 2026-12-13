@@ -29,5 +29,3 @@ export class DataSource {
     return this.db;
   }
 }
-
-export const dataSource = new DataSource();

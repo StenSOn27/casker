@@ -50,7 +50,7 @@ Creating a database backup normally means remembering the right native tool, its
 
 - **NFR-1:** The dump is streamed from the tool's stdout directly to a file handle, so memory usage does not grow with database size.
 - **NFR-2:** The command depends only on the native tool (and `docker` for container mode); it must not require any server or daemon of its own.
-- **NFR-3:** History is stored in the local SQLite database in the OS data directory (see CLAUDE.md), so it persists between runs.
+- **NFR-3:** History is stored in a local SQLite database (`casker.db`) in the OS data directory, which can be overridden with `CASKER_DATA_DIR`, so it persists between runs.
 
 ## 7. Interface / API
 
@@ -88,7 +88,7 @@ Exit behavior: exit code `0` on success; non-zero with an error message when the
 
 ## 8. Data Model
 
-A `BackupResult` is persisted for every attempt (table managed by TypeORM, mapped through `BackupResultMapper`):
+A `BackupResult` is persisted for every attempt (table managed by Drizzle ORM with `node:sqlite`, mapped through `BackupResultMapper`):
 
 | Field          | Description                                         |
 | -------------- | --------------------------------------------------- |
