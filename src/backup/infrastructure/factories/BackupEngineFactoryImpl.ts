@@ -9,6 +9,7 @@ import type {
 } from '../../../shared/domain/value-objects/ConnectionConfig.js';
 import { BackupEngineImpl } from '../engines/BackupEngineImpl.js';
 import { UnsupportedDatabaseError } from '../../../shared/domain/errors/DatabaseErrors.js';
+import type { Logger } from '../../../shared/domain/interfaces/Logger.js';
 
 // @ts-expect-error TS2741: mysql engine is not implemented yet
 const builders: Record<DriverType, BackupCommandBuilder<DatabaseConnectionProps>> = {
@@ -17,9 +18,16 @@ const builders: Record<DriverType, BackupCommandBuilder<DatabaseConnectionProps>
 };
 
 export class BackupEngineFactoryImpl extends BackupEngineFactory {
+  private logger: Logger;
+
+  constructor(logger: Logger) {
+    super();
+    this.logger = logger;
+  }
+
   async create(type: DriverType, executor: CommandExecutor): Promise<BackupEngine> {
     const builder = builders[type];
     if (!builder) throw new UnsupportedDatabaseError(type);
-    return new BackupEngineImpl(executor, builder);
+    return new BackupEngineImpl(executor, builder, this.logger);
   }
 }

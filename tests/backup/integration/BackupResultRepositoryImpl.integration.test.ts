@@ -269,7 +269,7 @@ describe('BackupResultRepositoryImpl (real sqlite + migrations)', () => {
       try {
         reopened.initialize();
         reopened.runMigrations(MIGRATIONS_DIR);
-        const again = new BackupResultRepositoryImpl(reopened.getDatabase());
+        const again = new BackupResultRepositoryImpl(reopened.getDatabase(), { log: () => {} });
 
         expect(ids(await again.getAll())).toEqual(['kept']);
       } finally {

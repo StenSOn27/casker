@@ -34,7 +34,7 @@ export async function createTestHistory(dir?: string): Promise<TestHistory> {
   return {
     dir: dataDir,
     dataSource,
-    repository: new BackupResultRepositoryImpl(dataSource.getDatabase()),
+    repository: new BackupResultRepositoryImpl(dataSource.getDatabase(), { log: () => {} }),
     async dispose() {
       if (disposed) return;
       disposed = true;

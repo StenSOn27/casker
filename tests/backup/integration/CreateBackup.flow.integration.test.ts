@@ -28,7 +28,9 @@ class ScriptEngineFactory extends BackupEngineFactory {
     super();
   }
   async create(_type: string, executor: CommandExecutor): Promise<BackupEngine> {
-    return new BackupEngineImpl(executor, new NodeScriptBackupBuilder(this.script));
+    return new BackupEngineImpl(executor, new NodeScriptBackupBuilder(this.script), {
+      log: () => {},
+    });
   }
 }
 
@@ -46,7 +48,7 @@ describe('create backup: handler + engine + real history (sqlite)', () => {
     dataSource = new DataSource();
     dataSource.initialize();
     dataSource.runMigrations(MIGRATIONS_DIR);
-    repository = new BackupResultRepositoryImpl(dataSource.getDatabase());
+    repository = new BackupResultRepositoryImpl(dataSource.getDatabase(), { log: () => {} });
   });
 
   afterEach(async () => {
@@ -64,6 +66,7 @@ describe('create backup: handler + engine + real history (sqlite)', () => {
       repository,
       new ScriptEngineFactory(script),
       new CommandExecutorFactoryImpl(),
+      { log: () => {} },
     );
 
   const command = (overrides: Partial<CreateBackupCommand> = {}): CreateBackupCommand => ({
