@@ -9,8 +9,16 @@ import { HandlerCliCommand } from '../../../shared/presentation/cli/HandlerCliCo
 const flags = {
   limit: Flags.integer({ char: 'l', default: 10, description: 'Max backups to show' }),
   all: Flags.boolean({ description: 'Show all backups' }),
-  status: Flags.custom<Status>({ char: 's', description: 'Filter by status' })(),
-  driver: Flags.custom<DriverType>({ char: 'd', description: 'Filter by driver' })(),
+  status: Flags.custom<Status>({
+    char: 's',
+    description: 'Filter by status',
+    options: ['success', 'failed'],
+  })(),
+  driver: Flags.custom<DriverType>({
+    char: 'd',
+    description: 'Filter by driver',
+    options: ['postgresql'],
+  })(),
   json: Flags.boolean({ char: 'j', description: 'Output as JSON' }),
 };
 
