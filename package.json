@@ -4,7 +4,16 @@
   "description": "A database backup CLI",
   "main": "./src/bootstrap/bin/run.js",
   "scripts": {
-    "test": "echo \"no tests yet\" && exit 0",
+    "test": "vitest run --project unit --project integration",
+    "test:all": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:integration:db": "vitest run --project integration-db",
+    "test:e2e": "vitest run --project e2e",
+    "test:coverage": "vitest run --coverage",
+    "test:db:up": "docker compose --env-file .env.test up -d --wait",
+    "test:db:down": "docker compose --env-file .env.test down -v",
     "prepare": "husky",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -53,10 +62,14 @@
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
     "@eslint/js": "^10.0.1",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/typescript-checker": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/bcryptjs": "^3.0.0",
     "@types/columnify": "^1.5.4",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^26.6.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^1.0.0-rc.5-ab785fc",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
@@ -70,7 +83,8 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.0"
+    "typescript-eslint": "^8.71.0",
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "**/*": ["eslint . --fix", "prettier --write --ignore-unknown"]

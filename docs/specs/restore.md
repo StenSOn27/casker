@@ -33,7 +33,7 @@ Restoring a database from a backup normally requires knowing the right native to
 ## 5. Functional Requirements
 
 - **FR-1:** The command is `casker restore` and accepts the flags listed in section 7.
-- **FR-2:** The flags `type`, `host`, `port`, `username`, `password`, `database`, `execution` and `filepath` are required.
+- **FR-2:** The flags `type`, `host`, `port`, `username`, `database`, `execution` and `filepath` are required. The flag `password` is optional.
 - **FR-3:** The flag `container` is required when `execution` is `docker`, and is used as the container name for `docker exec`.
 - **FR-4:** The target database must already exist. The command does not create it.
 - **FR-5:** For `postgresql`, the restore runs `pg_restore -Fc -v -h <host> -p <port> -U <username> -d <database> --clean --if-exists`. The backup file is fed to the tool through stdin, so the tool does not need access to the file path.
@@ -52,7 +52,7 @@ Restoring a database from a backup normally requires knowing the right native to
 ## 7. Interface / API
 
 ```
-casker restore -t <type> -h <host> -p <port> -U <username> -P <password> \
+casker restore -t <type> -h <host> -p <port> -U <username> [-P <password>] \
                -d <database> -e <local|docker> [-c <container>] -f <backupFile>
 ```
 
@@ -62,7 +62,7 @@ casker restore -t <type> -h <host> -p <port> -U <username> -P <password> \
 | `--host`      | `-h`  | yes            | Database host                |
 | `--port`      | `-p`  | yes            | Database port (integer)      |
 | `--username`  | `-U`  | yes            | Database user                |
-| `--password`  | `-P`  | yes            | Database password            |
+| `--password`  | `-P`  | no             | Database password            |
 | `--database`  | `-d`  | yes            | Database name                |
 | `--execution` | `-e`  | yes            | Execution target             |
 | `--container` | `-c`  | if `-e docker` | Docker container name        |
@@ -131,5 +131,5 @@ There are currently no automated tests in the project. Suggested coverage:
 
 ## 13. Open Questions
 
-- **Password is not passed to the tool.** `--password` is required, but `PostgresRestoreCommandBuilder` sets `env: {}`, so `pg_restore` never receives `PGPASSWORD`. Same issue as in the `backup` spec; known and tracked separately.
+- **Password is not passed to the tool.** `--password` is optional, but `PostgresRestoreCommandBuilder` sets `env: {}`, so `pg_restore` never receives `PGPASSWORD`. Same issue as in the `backup` spec; known and tracked separately.
 - **Restore by backup ID.** Planned. Open design points: the new flag name (for example `--id`), whether it is mutually exclusive with `--filepath`, and whether the restore result should then be recorded in the history.

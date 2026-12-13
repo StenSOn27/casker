@@ -27,7 +27,7 @@ Before running a backup or restore, a user wants a quick way to know whether the
 ## 3. Functional Requirements
 
 - **FR-1:** The command is `casker connection` and accepts the flags listed in section 4.
-- **FR-2:** The flags `type`, `host`, `port`, `username`, `password`, `database` and `execution` are required.
+- **FR-2:** The flags `type`, `host`, `port`, `username`, `database` and `execution` are required. The flag `password` is optional.
 - **FR-3:** The flag `container` is required when `execution` is `docker`, and is used as the container name for `docker exec`.
 - **FR-4:** For `postgresql`, the check runs `pg_isready -q -h <host> -p <port> -U <username> -d <database>`. It succeeds when the server accepts connections (exit code `0`).
 - **FR-5:** The check does not authenticate. `--password` is accepted for a uniform flag set across commands but is not used by `pg_isready`; `--username` and `--database` only appear in the tool's own messages.
@@ -39,7 +39,7 @@ Before running a backup or restore, a user wants a quick way to know whether the
 ## 4. Interface
 
 ```
-casker connection -t <type> -h <host> -p <port> -U <username> -P <password> \
+casker connection -t <type> -h <host> -p <port> -U <username> [-P <password>] \
                   -d <database> -e <local|docker> [-c <container>]
 ```
 
@@ -49,7 +49,7 @@ casker connection -t <type> -h <host> -p <port> -U <username> -P <password> \
 | `--host`      | `-h`  | yes            | Database host                |
 | `--port`      | `-p`  | yes            | Database port (integer)      |
 | `--username`  | `-U`  | yes            | Database user                |
-| `--password`  | `-P`  | yes            | Database password            |
+| `--password`  | `-P`  | no             | Database password            |
 | `--database`  | `-d`  | yes            | Database name                |
 | `--execution` | `-e`  | yes            | Execution target             |
 | `--container` | `-c`  | if `-e docker` | Docker container name        |
@@ -94,7 +94,7 @@ Key decisions:
 ## 7. Open Questions
 
 - **Distinct error types (planned).** Failures are currently one `ConnectionFailedError` with the exit code in the message text. The plan is to add several error types so that causes can be told apart. Open points: which causes to separate (at minimum the `pg_isready` outcomes: rejecting connections, no response, invalid parameters, plus tool not found and container not found), how they are shown to the user, and whether they get different CLI exit codes.
-- **Unused `--password`.** The flag is required but not used by `pg_isready`. It stays for a uniform flag set. Revisit it if the check ever authenticates, and consider whether it should then be optional for now.
+- **Unused `--password`.** The flag is optional and not used by `pg_isready`. It stays for a uniform flag set. Revisit it if the check ever authenticates.
 
 ## 8. Acceptance Criteria
 
