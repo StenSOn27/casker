@@ -2,6 +2,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { BackupResultRepositoryImpl } from '../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
 import { DataSource } from '../../src/shared/infrastructure/persistance/config/data-source.js';
 import { makeTempDir, removeDir } from './fixtures.js';
+import { MIGRATIONS_DIR } from '../../src/bootstrap/hooks/init/ApplicationInitialize.js';
 
 export interface TestHistory {
   dir: string;
@@ -23,7 +24,7 @@ export async function createTestHistory(dir?: string): Promise<TestHistory> {
   const dataSource = new DataSource();
   try {
     dataSource.initialize();
-    dataSource.runMigrations();
+    dataSource.runMigrations(MIGRATIONS_DIR);
   } finally {
     if (previous === undefined) delete process.env['CASKER_DATA_DIR'];
     else process.env['CASKER_DATA_DIR'] = previous;

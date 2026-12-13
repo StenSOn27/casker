@@ -7,11 +7,6 @@ import { migrate } from 'drizzle-orm/node-sqlite/migrator';
 
 export type Database = NodeSQLiteDatabase;
 
-const MIGRATIONS_DIR = path.join(
-  import.meta.dirname,
-  '../../../../backup/infrastructure/persistance/migrations',
-);
-
 export class DataSource {
   private db?: Database;
 
@@ -25,8 +20,8 @@ export class DataSource {
     this.db = drizzle({ client });
   }
 
-  runMigrations(): void {
-    migrate(this.getDatabase(), { migrationsFolder: MIGRATIONS_DIR });
+  runMigrations(pathToMigrations: string): void {
+    migrate(this.getDatabase(), { migrationsFolder: pathToMigrations });
   }
 
   getDatabase(): Database {

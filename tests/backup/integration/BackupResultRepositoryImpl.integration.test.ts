@@ -6,6 +6,7 @@ import { DataSource } from '../../../src/shared/infrastructure/persistance/confi
 import { BackupResultRepositoryImpl } from '../../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
 import { createTestHistory, closeDataSource } from '../../support/sqlite.js';
 import type { TestHistory } from '../../support/sqlite.js';
+import { MIGRATIONS_DIR } from '../../../src/bootstrap/hooks/init/ApplicationInitialize.js';
 
 /** A stored entry with a controlled creation time (minutes after a fixed origin). */
 function entry(
@@ -267,7 +268,7 @@ describe('BackupResultRepositoryImpl (real sqlite + migrations)', () => {
       process.env['CASKER_DATA_DIR'] = history.dir;
       try {
         reopened.initialize();
-        reopened.runMigrations();
+        reopened.runMigrations(MIGRATIONS_DIR);
         const again = new BackupResultRepositoryImpl(reopened.getDatabase());
 
         expect(ids(await again.getAll())).toEqual(['kept']);
@@ -283,7 +284,7 @@ describe('BackupResultRepositoryImpl (real sqlite + migrations)', () => {
     it('running the migrations twice does not lose data', async () => {
       await repository.create(entry('kept', 1));
 
-      history.dataSource.runMigrations();
+      history.dataSource.runMigrations(MIGRATIONS_DIR);
 
       expect(ids(await repository.getAll())).toEqual(['kept']);
     });
