@@ -18,24 +18,3 @@ services:
       timeout: 5s
       retries: 10
       start_period: 5s
-
-  mariadb:
-    image: mariadb:11
-    environment:
-      MARIADB_ROOT_PASSWORD: ${TEST_MARIADB_PASSWORD:?set in .env.test}
-      MARIADB_DATABASE: ${TEST_MARIADB_DATABASE:?set in .env.test}
-    ports: ['127.0.0.1:${TEST_MARIADB_PORT:?set in .env.test}:3306']
-
-  mysql:
-    image: mysql:8
-    environment:
-      MYSQL_ROOT_PASSWORD: ${TEST_MYSQL_PASSWORD:?set in .env.test}
-      MYSQL_DATABASE: ${TEST_MYSQL_DATABASE:?set in .env.test}
-    ports: ['127.0.0.1:${TEST_MYSQL_PORT:?set in .env.test}:3306']
-
-  mongo:
-    image: mongo:7
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${TEST_MONGO_USER:?set in .env.test}
-      MONGO_INITDB_ROOT_PASSWORD: ${TEST_MONGO_PASSWORD:?set in .env.test}
-    ports: ['127.0.0.1:${TEST_MONGO_PORT:?set in .env.test}:27017']
