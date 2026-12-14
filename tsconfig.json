@@ -53,5 +53,6 @@
     "tests",
     "vitest.config.ts",
     "commitlint.config.js"
-  ]
+  ],
+  "include": ["src/**/*"]
 }
