@@ -45,6 +45,7 @@ Creating a database backup normally means remembering the right native tool, its
 - **FR-9:** On success, a `BackupResult` with status `success`, the file path, the file size in bytes and the database name is persisted, and the CLI prints `Backup created successfully! Backup ID: <id>`.
 - **FR-10:** On failure of the dump process, the partially written file is removed, a `BackupResult` with status `failed`, size `0` and the error message is persisted, and the command exits with an error.
 - **FR-11:** The database type is resolved to a backup builder through `BackupEngineFactory` keyed by `DriverType`. Supporting a new database requires adding a builder and registering it in the factory, with no changes to the CLI command or handler.
+- **FR-12:** If the dump succeeds but writing the history record fails, the backup file is kept and the command exits with an error that contains the file path and the reason. The write is not retried.
 
 ## 6. Non-Functional Requirements
 
@@ -112,6 +113,7 @@ Key decisions:
 - **Builder per database.** Each database only differs in the command it needs, so that part is isolated in a `BackupCommandBuilder`; the engine, handler and CLI stay unchanged. Planned: MySQL, MariaDB, MongoDB (the builders map in `BackupEngineFactoryImpl.ts` is already prepared for them).
 - **Executor abstraction.** Local and Docker execution share one `BaseCommandExecutor`; only the command wrapping differs.
 - **Failures are recorded in the handler.** `BackupEngineImpl` throws `BackupFailedError` (carrying the file path and reason) and the handler turns it into a persisted failed `BackupResult` before rethrowing.
+- **A successful dump is never deleted.** If the history write fails, the file is kept and its path is reported, because a valid backup is more valuable than a consistent history. Alternatives considered: deleting the file (loses a good backup) and writing a `pending` record first (needs a new status and an update operation). Limitation: such a file does not appear in `backup list`, and nothing is recorded if the process is killed during the dump.
 
 ## 10. Edge Cases and Error Handling
 
@@ -123,6 +125,7 @@ Key decisions:
 | Backup file already exists                       | Fails (file opened in exclusive mode); recorded as `failed`                         |
 | Native tool not installed / container not found  | Process error; partial file removed; recorded as `failed` with the error message    |
 | Tool exits with non-zero code                    | Error `<bin> exited with code <n>`; partial file removed; recorded as `failed`      |
+| Dump succeeds, history write fails               | File is kept; error with the file path and reason; non-zero exit                    |
 | Unsupported `type` (e.g. `mysql` for now)        | No builder is registered; the command fails                                         |
 
 ## 11. Acceptance Criteria
@@ -134,6 +137,7 @@ Key decisions:
 - [ ] A successful run adds one `success` record with the correct size and database name.
 - [ ] A failing run leaves no partial file and adds one `failed` record with an error message.
 - [ ] `-e docker` without `-c` is rejected.
+- [ ] If the history write fails after a successful dump, the file stays on disk and the error contains its path.
 
 ## 12. Testing Plan
 
