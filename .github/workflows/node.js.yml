@@ -30,6 +30,8 @@ jobs:
 
       - name: Format check
         run: npm run format:check
+      - name: Prepare test env
+        run: cp .env.test.example .env.test
       - name: Build and test
         run: npm run test:all
 
