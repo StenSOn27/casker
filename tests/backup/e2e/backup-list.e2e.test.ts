@@ -59,6 +59,21 @@ describe('casker backup list', () => {
     });
   });
 
+  describe('no matches', () => {
+    it('filters match nothing: "No backups found." and exit 0', async () => {
+      const ok = await sandbox.run([
+        'backup',
+        ...backupFlags('docker', pgSettings().adminDatabase, 'dumps'),
+      ]);
+      expect(ok.code).toBe(0);
+
+      const result = await list('--status', 'failed');
+
+      expect(result.code).toBe(0);
+      expect(result.stdout).toBe('No backups found.\n');
+    });
+  });
+
   describe('table output', () => {
     beforeEach(seedHistory);
 
@@ -109,13 +124,6 @@ describe('casker backup list', () => {
       expect(result.stdout).not.toContain('casker_test');
     });
 
-    it('filters match nothing: "No backups found." and exit 0', async () => {
-      const result = await list('--status', 'success', '--driver', 'mysql');
-
-      expect(result.code).toBe(0);
-      expect(result.stdout).toBe('No backups found.\n');
-    });
-
     it('-d postgresql combined with -s failed requires both to match', async () => {
       const result = await list('-d', 'postgresql', '-s', 'failed');
 
@@ -162,7 +170,7 @@ describe('casker backup list', () => {
     it('--limit, --status and --driver apply to the JSON as well', async () => {
       expect(await sandbox.history(['-l', '1'])).toHaveLength(1);
       expect((await sandbox.history(['-s', 'failed'])).map((i) => i.status)).toEqual(['failed']);
-      expect(await sandbox.history(['-d', 'mysql'])).toEqual([]);
+      expect(await sandbox.history(['-d', 'postgresql'])).toHaveLength(2);
     });
 
     it('--all shows every entry', async () => {
@@ -173,9 +181,7 @@ describe('casker backup list', () => {
       expect(await sandbox.history(['--all', '--limit', '1'])).toHaveLength(2);
     });
 
-    // KNOWN DEFECT (audit A-06): --all ignores --status/--driver and does not sort.
-    // Remove `.fails` once fixed.
-    it.fails('--all applies --status and returns the newest first', async () => {
+    it('--all applies --status and returns the newest first', async () => {
       const items = await sandbox.history(['--all', '--status', 'failed']);
 
       expect(items.map((i) => i.status)).toEqual(['failed']);
@@ -205,8 +211,7 @@ describe('casker backup list', () => {
       expect(result.stderr).toMatch(/Nonexistent flag: --bogus/);
     });
 
-    // backup-list-spec FR-8 is [Planned]: audit A-13. Remove `.fails` once implemented.
-    it.fails.each([
+    it.each([
       ['--status', 'foo'],
       ['--driver', 'foo'],
       ['--limit', '0'],

@@ -10,6 +10,7 @@ const flags = {
     char: 't',
     description: 'Database type (e.g., postgresql, mysql)',
     required: true,
+    options: ['postgresql', 'mysql'],
   })(),
   host: Flags.string({ char: 'h', description: 'Database host', required: true }),
   port: Flags.integer({ char: 'p', description: 'Database port', required: true }),
@@ -20,6 +21,7 @@ const flags = {
     char: 'e',
     description: 'Execution target (e.g., local, docker)',
     required: true,
+    options: ['local', 'docker'],
   })(),
   container: Flags.string({
     char: 'c',
