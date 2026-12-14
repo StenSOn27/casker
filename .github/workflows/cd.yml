@@ -1,0 +1,46 @@
+name: CD staging
+
+on:
+  workflow_run:
+    workflows: ['Node.js CI']
+    types: [completed]
+    branches: ['main']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm pack
+
+      - name: Smoke test packed CLI
+        run: |
+          npm install -g ./casker-cli-*.tgz
+          casker --version | tee version.txt
+          grep -q "$SHA" version.txt
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "staging-${SHA::7}" casker-cli-*.tgz \
+            --target "$SHA" \
+            --title "staging ${SHA::7}" \
+            --notes "Built from $SHA" \
+            --prerelease
