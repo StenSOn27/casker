@@ -5,7 +5,8 @@
   "main": "./src/bootstrap/bin/run.js",
   "scripts": {
     "test": "vitest run --project unit --project integration",
-    "test:all": "vitest run",
+    "test:all": "npm run test:db:up && npm run build && vitest run",
+    "mutation": "npm run test:db:up && stryker run",
     "test:watch": "vitest",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -68,7 +69,7 @@
     "@types/bcryptjs": "^3.0.0",
     "@types/columnify": "^1.5.4",
     "@types/lodash-es": "^4.17.12",
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^1.0.0-rc.5-ab785fc",
     "eslint": "^10.12.0",

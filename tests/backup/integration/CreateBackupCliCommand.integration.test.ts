@@ -192,16 +192,14 @@ describe('casker backup (CLI flags)', () => {
   });
 
   describe('flag values outside the supported set', () => {
-    // KNOWN DEFECT (audit A-05): flag values are not restricted to the supported set. Remove `.fails` once fixed.
-    it.fails('rejects an unknown execution target and runs nothing', async () => {
+    it('rejects an unknown execution target and runs nothing', async () => {
       const { handle, outcome } = await runBackup(withFlag('-e', 'kubernetes'));
 
       expect(outcome).toBeInstanceOf(Error);
       expect(handle).not.toHaveBeenCalled();
     });
 
-    // KNOWN DEFECT (audit A-05): flag values are not restricted to the supported set. Remove `.fails` once fixed.
-    it.fails('rejects an unknown database type and runs nothing', async () => {
+    it('rejects an unknown database type and runs nothing', async () => {
       const { handle, outcome } = await runBackup(withFlag('-t', 'oracle'));
 
       expect(outcome).toBeInstanceOf(Error);

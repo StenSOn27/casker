@@ -82,8 +82,9 @@ for (const mode of MODES) {
       history = await createTestHistory();
       handler = new CreateBackupCommandHandler(
         history.repository,
-        new BackupEngineFactoryImpl(),
+        new BackupEngineFactoryImpl({ log: () => {} }),
         new CommandExecutorFactoryImpl(),
+        { log: () => {} },
       );
       // the only way to authenticate for host connections today (see audit G1)
       if (mode === 'local') vi.stubEnv('PGPASSWORD', pgSettings().password);

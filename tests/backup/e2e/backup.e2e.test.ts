@@ -48,12 +48,14 @@ for (const mode of availableModes()) {
     });
 
     describe('success', () => {
-      it('prints the backup id, exits 0 and writes nothing to stderr', async () => {
+      it('prints the backup id, exits 0 and logs progress to stderr', async () => {
         const result = await backup(backupFlags(mode, database, outDir));
 
         expect(result.code).toBe(0);
         expect(result.stdout).toMatch(BACKUP_ID_OUTPUT);
-        expect(result.stderr).toBe('');
+        expect(result.stderr).toContain('backup started');
+        expect(result.stderr).toContain('backup saved status=success');
+        expect(result.stderr).not.toMatch(/error|failed/i);
       });
 
       it('creates one readable custom-format dump with the data in the output dir', async () => {
@@ -267,14 +269,9 @@ describe('casker backup: flag validation (nothing is executed or recorded)', () 
     expect(existsSync(join(sandbox.workDir, 'dumps'))).toBe(false);
   });
 
-  // KNOWN DEFECT (audit A-04): the container constraint never requires the flag.
-  // Remove `.fails` once fixed.
-  it.fails(
-    '-e docker without -c is rejected before running (exit 2, nothing recorded)',
-    async () => {
-      await expectRejected(connectionFlags('docker', 'shop', { container: null }), /container/i);
-    },
-  );
+  it('-e docker without -c is rejected before running (exit 2, nothing recorded)', async () => {
+    await expectRejected(connectionFlags('docker', 'shop', { container: null }), /container/i);
+  });
 
   // KNOWN DEFECT (audit A-03): the port range is not validated.
   // Remove `.fails` once fixed.
@@ -303,15 +300,11 @@ describe('casker backup: flag validation (nothing is executed or recorded)', () 
     },
   );
 
-  // KNOWN DEFECT (audit A-05): any --type string passes flag parsing.
-  // Remove `.fails` once fixed.
-  it.fails('an unknown database type is rejected as a flag error', async () => {
+  it('an unknown database type is rejected as a flag error', async () => {
     await expectRejected(withValue('-t', 'oracle'));
   });
 
-  // KNOWN DEFECT (audit A-05): any --execution string passes flag parsing.
-  // Remove `.fails` once fixed.
-  it.fails('an unknown execution target is rejected as a flag error', async () => {
+  it('an unknown execution target is rejected as a flag error', async () => {
     await expectRejected(withValue('-e', 'kubernetes'));
   });
 });

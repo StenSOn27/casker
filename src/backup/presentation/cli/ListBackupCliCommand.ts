@@ -7,7 +7,7 @@ import type { DriverType } from '../../../shared/domain/value-objects/Connection
 import { HandlerCliCommand } from '../../../shared/presentation/cli/HandlerCliCommand.js';
 
 const flags = {
-  limit: Flags.integer({ char: 'l', default: 10, description: 'Max backups to show' }),
+  limit: Flags.integer({ char: 'l', default: 10, description: 'Max backups to show', min: 1 }),
   all: Flags.boolean({ description: 'Show all backups' }),
   status: Flags.custom<Status>({
     char: 's',
