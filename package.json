@@ -33,7 +33,7 @@
   "license": "ISC",
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=24"
   },
   "bugs": {
     "url": "https://github.com/StenSOn27/casker/issues"
