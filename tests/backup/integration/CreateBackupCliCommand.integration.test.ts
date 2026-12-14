@@ -128,8 +128,7 @@ describe('casker backup (CLI flags)', () => {
   });
 
   describe('docker execution', () => {
-    // KNOWN DEFECT (audit A-04): the `container` constraint never requires the flag. Remove `.fails` once fixed.
-    it.fails('rejects -e docker without -c (acceptance criterion)', async () => {
+    it('rejects -e docker without -c (acceptance criterion)', async () => {
       const { handle, outcome } = await runBackup(withFlag('-e', 'docker'));
 
       expect(outcome).toBeInstanceOf(Error);
