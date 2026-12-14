@@ -42,8 +42,9 @@ describe('restore from a dump file (docker mode, real postgres)', () => {
   const takeBackup = async (): Promise<string> => {
     const backup = new CreateBackupCommandHandler(
       history.repository,
-      new BackupEngineFactoryImpl(),
+      new BackupEngineFactoryImpl({ log: () => {} }),
       executors,
+      { log: () => {} },
     );
     await backup.handle(backupCommand('docker', database, dir));
     const [entry] = await history.repository.find(1, 'success');

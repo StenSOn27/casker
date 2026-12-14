@@ -70,7 +70,9 @@ for (const mode of availableModes()) {
       const backupResult = await backup();
       expect(backupResult.code).toBe(0);
       expect(backupResult.stdout).toMatch(BACKUP_ID_OUTPUT);
-      expect(backupResult.stderr).toBe('');
+      expect(backupResult.stderr).toContain('backup started');
+      expect(backupResult.stderr).toContain('backup saved status=success');
+      expect(backupResult.stderr).not.toMatch(/error|failed/i);
       const file = await dumpFile();
 
       // 3. change the data: update, delete, insert and a brand new table
