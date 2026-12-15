@@ -73,13 +73,13 @@ Tests for G1-G7 will first pin the current behaviour (marked `// current behavio
 - `stdoutFile` and `stdinFile` both set → `stdinFile` is ignored (`else if`, current behaviour)
 - handles are closed on success **and** on failure (no leaked fd; file can be deleted afterwards on Windows)
 
-### 1.7 `DataSource` — integration
+### 1.7 `@casker/backup-history` — integration (`packages/backup-history/tests`)
 
-- `initialize` creates `CASKER_DATA_DIR` (recursive) and `casker.db`
-- `initialize` twice → no second connection (idempotent)
-- without `CASKER_DATA_DIR` → uses `env-paths` dir (assert the path computation only, never open the real DB)
-- `getDatabase` before `initialize` → throws `DataSource is not initialized`
-- `runMigrations` creates the history table; running twice is a no-op
+- `createBackupHistory` creates the injected `dataDir` (recursive) and `casker.db`, or the injected `fileName`
+- `add` → `list` reads every field back; a missing error message reads back as `undefined`; a duplicate id rejects
+- `list` is newest first; `status`, `driverType` and `limit` combine; no `limit` returns all
+- reopening keeps records; running the migrations twice is a no-op; separate data dirs are independent
+- the injected logger receives `history write ok` / `history write failed`
 
 ### 1.8 `HandlerCliCommand.run` — unit
 
@@ -198,8 +198,8 @@ Tests for G1-G7 will first pin the current behaviour (marked `// current behavio
 
 ## 5. Bootstrap
 
-- `getHistoryDatabase()` (`src/bootstrap/history.ts`) — integration: opens the DB and runs migrations once, on first use; second run on the same data dir is safe
-- `COMMANDS` registry — integration: keys `backup`, `backup:list`, `restore`, `connection`; each class `createHandler()` returns the matching handler type (after `dataSource.initialize()` for the sqlite-backed ones)
+- `getBackupHistory()` (`src/bootstrap/history.ts`) — integration: creates the history in `CASKER_DATA_DIR` (or the OS data dir) once, on first use, and reuses it
+- `COMMANDS` registry — integration: keys `backup`, `backup:list`, `restore`, `connection`; each class `createHandler()` returns the matching handler type (the sqlite-backed ones open the history on first use)
 - `compose*` functions — unit/integration: wire the expected handler class with the given executor factory
 
 ## 6. Cross-slice flows — integration (no databases)
