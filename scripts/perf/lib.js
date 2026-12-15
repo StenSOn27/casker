@@ -2,6 +2,9 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
+// Isolated SQLite data dir for perf runs: never touch the user's real history DB.
+export const PERF_DATA_DIR = resolve(process.env.PERF_DATA_DIR || '.perf-data/data');
+
 export function percentile(values, p) {
   if (!values.length) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -37,7 +40,11 @@ export function runCliCommand(args, envOverrides = {}) {
   const t0 = performance.now();
   const res = spawnSync(command, commandArgs, {
     encoding: 'utf8',
-    env: { ...process.env, ...envOverrides },
+    // Default 1 MiB kills the child on large `--json` output (S4 on 10k rows is ~3 MiB).
+    maxBuffer: 256 * 1024 * 1024,
+    // CASKER_DATA_DIR goes last so neither the shell nor callers can point a
+    // perf run at the real history database.
+    env: { ...process.env, ...envOverrides, CASKER_DATA_DIR: PERF_DATA_DIR },
   });
   const elapsedMs = Number((performance.now() - t0).toFixed(2));
 
