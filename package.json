@@ -20,8 +20,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node -e \"fs.cpSync('src/backup/infrastructure/persistance/migrations','dist/backup/infrastructure/persistance/migrations',{recursive:true,filter:(s)=>!s.endsWith('.ts')&&!s.endsWith('snapshot.json')})\" && node scripts/write-build-info.mjs && oclif manifest",
-    "db:generate": "drizzle-kit generate --config src/bootstrap/drizzle.config.ts",
+    "build": "npm run build -w @casker/backup-history && node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node scripts/write-build-info.mjs && oclif manifest",
+    "db:generate": "npm run db:generate -w @casker/backup-history",
     "perf:seed": "node scripts/perf/seed.js",
     "perf:load": "npm run build && npm run perf:seed && node scripts/perf/bench.js && node scripts/perf/footprint.js && node scripts/perf/report.js",
     "perf:profile": "npm run build && node scripts/perf/profile.js && node scripts/perf/report.js"
@@ -48,7 +48,7 @@
     "columnify": "^1.6.0",
     "deep-equal": "^2.2.3",
     "dotenv": "^18.0.10",
-    "drizzle-orm": "^1.0.0-rc.6",
+    "@casker/backup-history": "^1.0.0",
     "env-paths": "^4.0.0",
     "figlet": "^1.12.0",
     "gradient-string": "^3.0.0",
@@ -74,6 +74,7 @@
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^1.0.0-rc.5-ab785fc",
+    "drizzle-orm": "^1.0.0-rc.6",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.13.0",
@@ -97,6 +98,8 @@
     "spawn-sync@1.0.15": true,
     "esbuild@0.28.2": true
   },
+  "workspaces": ["packages/*"],
+  "bundleDependencies": ["@casker/backup-history"],
   "files": ["dist", "oclif.manifest.json"],
   "oclif": {
     "bin": "casker",

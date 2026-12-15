@@ -1,7 +1,6 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CreateBackupCommandHandler } from '../../../src/backup/application/commands/CreateBackupCommandHandler.js';
 import type { CreateBackupCommand } from '../../../src/backup/application/commands/CreateBackupCommand.js';
@@ -12,7 +11,6 @@ import type { BackupEngine } from '../../../src/backup/domain/interfaces/BackupE
 import { BackupEngineImpl } from '../../../src/backup/infrastructure/engines/BackupEngineImpl.js';
 import { BackupResultRepositoryImpl } from '../../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
 import { CommandExecutorFactoryImpl } from '../../../src/shared/infrastructure/factories/CommandExecutorFactoryImpl.js';
-import { DataSource } from '../../../src/shared/infrastructure/persistance/config/data-source.js';
 import type { CommandExecutor } from '../../../src/shared/domain/interfaces/CommandExecutor.js';
 import {
   NodeScriptBackupBuilder,
@@ -20,7 +18,7 @@ import {
   pgConnection,
   removeDir,
 } from '../../support/fixtures.js';
-import { MIGRATIONS_DIR } from '../../../src/bootstrap/history.js';
+import { createBackupHistory, type BackupHistory } from '@casker/backup-history';
 
 /** Real engine, but running `node -e <script>` instead of pg_dump. */
 class ScriptEngineFactory extends BackupEngineFactory {
@@ -38,25 +36,19 @@ describe('create backup: handler + engine + real history (sqlite)', () => {
   let dir: string;
   let dataDir: string;
   let repository: BackupResultRepositoryImpl;
-  let dataSource: DataSource;
-  const previousDataDir = process.env['CASKER_DATA_DIR'];
+  let history: BackupHistory;
 
   beforeEach(async () => {
     dir = await makeTempDir('casker-backups-');
     dataDir = await makeTempDir('casker-data-');
-    process.env['CASKER_DATA_DIR'] = dataDir;
-    dataSource = new DataSource();
-    dataSource.initialize();
-    dataSource.runMigrations(MIGRATIONS_DIR);
-    repository = new BackupResultRepositoryImpl(dataSource.getDatabase(), { log: () => {} });
+    history = createBackupHistory({ dataDir });
+    repository = new BackupResultRepositoryImpl(history);
   });
 
   afterEach(async () => {
     vi.useRealTimers();
-    if (previousDataDir === undefined) delete process.env['CASKER_DATA_DIR'];
-    else process.env['CASKER_DATA_DIR'] = previousDataDir;
     // release the sqlite file so the temp dir can be removed on Windows
-    (dataSource.getDatabase() as unknown as { $client: DatabaseSync }).$client.close();
+    history.close();
     await removeDir(dir);
     await removeDir(dataDir);
   });

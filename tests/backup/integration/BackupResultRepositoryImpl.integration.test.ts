@@ -2,11 +2,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BackupResult } from '../../../src/backup/domain/entities/BackupResult.js';
 import type { Status } from '../../../src/backup/domain/entities/BackupResult.js';
 import type { DriverType } from '../../../src/shared/domain/value-objects/ConnectionConfig.js';
-import { DataSource } from '../../../src/shared/infrastructure/persistance/config/data-source.js';
 import { BackupResultRepositoryImpl } from '../../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
-import { createTestHistory, closeDataSource } from '../../support/sqlite.js';
+import { createTestHistory } from '../../support/sqlite.js';
 import type { TestHistory } from '../../support/sqlite.js';
-import { MIGRATIONS_DIR } from '../../../src/bootstrap/history.js';
 
 /** A stored entry with a controlled creation time (minutes after a fixed origin). */
 function entry(
@@ -29,7 +27,7 @@ function entry(
 
 const ids = (list: BackupResult[]) => list.map((r) => r.getId());
 
-describe('BackupResultRepositoryImpl (real sqlite + migrations)', () => {
+describe('BackupResultRepositoryImpl (adapter over @casker/backup-history, real sqlite)', () => {
   let history: TestHistory;
   let repository: BackupResultRepositoryImpl;
 
@@ -257,46 +255,6 @@ describe('BackupResultRepositoryImpl (real sqlite + migrations)', () => {
     });
   });
 
-  describe('persistence', () => {
-    it('keeps entries after the connection is closed and reopened', async () => {
-      await repository.create(entry('kept', 1));
-      closeDataSource(history.dataSource);
-
-      const reopened = new DataSource();
-      const previous = process.env['CASKER_DATA_DIR'];
-      process.env['CASKER_DATA_DIR'] = history.dir;
-      try {
-        reopened.initialize();
-        reopened.runMigrations(MIGRATIONS_DIR);
-        const again = new BackupResultRepositoryImpl(reopened.getDatabase(), { log: () => {} });
-
-        expect(ids(await again.getAll())).toEqual(['kept']);
-      } finally {
-        if (previous === undefined) delete process.env['CASKER_DATA_DIR'];
-        else process.env['CASKER_DATA_DIR'] = previous;
-        closeDataSource(reopened);
-        // history.dispose() would close the first (already closed) client again
-        await history.dispose();
-      }
-    });
-
-    it('running the migrations twice does not lose data', async () => {
-      await repository.create(entry('kept', 1));
-
-      history.dataSource.runMigrations(MIGRATIONS_DIR);
-
-      expect(ids(await repository.getAll())).toEqual(['kept']);
-    });
-
-    it('histories in different data dirs are independent', async () => {
-      const other = await createTestHistory();
-      try {
-        await repository.create(entry('mine', 1));
-
-        expect(await other.repository.getAll()).toEqual([]);
-      } finally {
-        await other.dispose();
-      }
-    });
-  });
+  // Durability (reopening, re-running migrations, separate data dirs) is the
+  // package's concern and is tested in packages/backup-history/tests.
 });

@@ -1,10 +1,12 @@
-// EXPLAIN QUERY PLAN for the exact SQL `backup list` runs. The SQL is captured
-// from the built repository through drizzle's logger, so it can't drift from
-// what the app actually executes.
+// EXPLAIN QUERY PLAN for the exact SQL `backup list` runs. The built casker
+// adapter is wired to @casker/backup-history with an injected drizzle handle
+// whose logger captures every query, so the SQL can't drift from what the app
+// actually executes. Needs `npm run build` first.
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { drizzle } from 'drizzle-orm/node-sqlite';
+import { SqliteBackupHistory } from '@casker/backup-history';
 import { PERF_DATA_DIR, percentile, writeJson } from './lib.js';
 
 const outDir = resolve(process.env.PERF_OUT_DIR || 'bench/results/baseline');
@@ -22,7 +24,7 @@ const db = drizzle({
   client,
   logger: { logQuery: (sql, params) => captured.push({ sql, params }) },
 });
-const repo = new BackupResultRepositoryImpl(db, { log: () => {} });
+const repo = new BackupResultRepositoryImpl(new SqliteBackupHistory(db));
 
 // Every repository call `backup list` can make, by flag combination.
 const cases = [
