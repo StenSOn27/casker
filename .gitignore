@@ -151,3 +151,8 @@ notes.md
 # stryker temp files
 .stryker-tmp
 reports/
+
+.perf-data/
+bench/results/**/profiles/
+*.cpuprofile
+*.heapprofile
