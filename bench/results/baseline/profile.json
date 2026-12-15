@@ -1,0 +1,15 @@
+{
+  "exitCode": 0,
+  "wallMs": 272.28,
+  "cpuUserMs": 4.29,
+  "cpuSystemMs": 1.65,
+  "memoryBeforeMB": {
+    "rss": 40.42,
+    "heapUsed": 4.93
+  },
+  "memoryAfterMB": {
+    "rss": 42.07,
+    "heapUsed": 5.13
+  },
+  "profilesDir": "/Users/taras/projects/casker/bench/results/baseline/profiles"
+}
