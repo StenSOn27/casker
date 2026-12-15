@@ -7,9 +7,11 @@ export class DockerCommandExecutor extends BaseCommandExecutor {
     this.containerName = containerName;
   }
   async execute(command: CommandSpec): Promise<void> {
+    // `-e NAME` without a value makes docker read it from its own env, so secrets stay off argv
+    const envFlags = Object.keys(command.env).flatMap((name) => ['-e', name]);
     await this.run(
       'docker',
-      ['exec', '-i', this.containerName, command.bin, ...command.args],
+      ['exec', '-i', ...envFlags, this.containerName, command.bin, ...command.args],
       { ...process.env, ...command.env },
       command.stdoutFile,
       command.stdinFile,

@@ -17,7 +17,7 @@ export class PostgresBackupCommandBuilder implements BackupCommandBuilder<Postgr
         `${config.database}`,
         '-Fc',
       ],
-      env: {},
+      env: config.password ? { PGPASSWORD: config.password } : {},
       stdoutFile: filePath,
     };
   }

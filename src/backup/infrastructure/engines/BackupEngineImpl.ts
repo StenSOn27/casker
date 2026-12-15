@@ -29,7 +29,10 @@ export class BackupEngineImpl<T extends DatabaseConnectionProps> extends BackupE
       const commandSpec = this.builder.buildBackupCommandSpec(config, filePath);
       await this.executor.execute(commandSpec);
     } catch (err) {
-      await fs.rm(filePath, { force: true });
+      // EEXIST means the file belongs to an earlier backup, not to this attempt
+      if ((err as NodeJS.ErrnoException).code !== 'EEXIST') {
+        await fs.rm(filePath, { force: true });
+      }
       this.logger.log('dump failed');
       throw new BackupFailedError(errorMessage(err), filePath);
     }
