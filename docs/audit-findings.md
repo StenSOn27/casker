@@ -2,7 +2,7 @@
 
 Defects found while writing tests against the specs (`docs/specs`). Each finding is pinned by a test
 marked `it.fails` with a `KNOWN DEFECT (audit A-xx)` comment. When a defect is fixed its test starts
-"failing" in CI: remove `.fails` and the comment, then delete the row here.
+"failing" in CI: remove `.fails` and the comment, then move the row to **Fixed**.
 
 Find them all: `grep -rn "KNOWN DEFECT" tests`
 
@@ -12,13 +12,20 @@ Severity: **High** = data loss or hang, **Medium** = wrong behaviour against the
 
 | ID   | Sev    | Finding                                                                                                                                                                                                                                                                     | Spec                          | Evidence (test)                                                                                                                                        |
 | ---- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A-01 | High   | `--password` is parsed but never reaches the tool: builders return `env: {}`, and `docker exec` does not forward env. With a password-protected server, local mode works only if `PGPASSWORD` is already set; otherwise `pg_dump` waits for an interactive `Password:` prompt and the command **hangs** (a test blocked for 60 s; the e2e run of `casker backup` against a password-protected server without `PGPASSWORD` hangs the same way). In docker mode the dump fails with `no password supplied`. No env/prompt fallback from ADR 0006 exists either. | backup-spec §13, ADR 0006     | `PostgresBackupCommandBuilder.unit` (hands the password to pg_dump); `CreateBackup.postgres.db.integration` docker mode (non-trusted host)             |
-| A-02 | High   | When a dump fails because the target file already exists (`open(..., 'wx')` → EEXIST), `BackupEngineImpl` runs `fs.rm(filePath)` and **deletes the pre-existing backup**. Two backups of the same database in the same millisecond lose the first one. Reproduced with real files and with real postgres in local and docker mode. | backup-spec FR-6, §10         | `BackupEngineImpl.integration`; `CreateBackup.flow.integration`; `CreateBackup.postgres.db.integration` (keeps the existing file, both modes)         |
 | A-03 | Medium | `DatabaseConnectionConfig.create` (host / port / database validation) is never called. The CLI accepts port `0`, `-1`, `65536`, `99999`, blank host and blank database name and runs the native tool. The validator itself also accepts `NaN` and `1.5` as ports.                | backup-spec §7 (flags invalid) | `CreateBackupCliCommand.integration` (port, host, database); `ConnectionConfig.unit` (NaN, 1.5)                                                         |
-| A-04 | Medium | `-e docker` without `-c` is accepted. The constraint `container dependentOn execution when execution === 'docker'` only says "if `container` is given, `execution` must be present"; it never requires `container`. `toInput` then passes `container!` = `undefined` to `docker exec`. The same constraint is copy-pasted in `restore` and `connection`; all three are confirmed through the built CLI. | backup-spec §10, acceptance   | `CreateBackupCliCommand.integration`; e2e of `backup`, `restore` and `connection` (-e docker without -c)                                                                                    |
 | A-05 | Low    | `--type` and `--execution` are free-form strings: `-e kubernetes` and `-t oracle` pass flag parsing and fail (or return `undefined` from `CommandExecutorFactoryImpl`, which has no `default`) later instead of being rejected up front.                                         | backup-spec §10               | `CreateBackupCliCommand.integration` (unknown execution target / database type)                                                                        |
 | A-06 | Medium | `BackupResultRepositoryImpl.getAll()` has no `ORDER BY`, so `backup list --all` is not newest-first (it also ignores `--status` / `--driver` in the handler).                                                                                                                | backup-list-spec FR-7         | `BackupResultRepositoryImpl.integration` (newest entry first)                                                                                           |
 | A-13 | Medium | `backup list` does not validate its flags: `--status foo`, `--driver foo`, `--limit 0` and `--limit -5` exit 0 and print `No backups found.` instead of an error naming the flag. Marked **[Planned]** in the spec, listed here so the e2e tests that pin it are traceable. | backup-list-spec FR-8 | `backup-list.e2e` (flag validation) |
+
+## Fixed
+
+The tests listed as evidence now pass without `.fails`.
+
+| ID   | Sev    | Finding                                                                                                                        | Fix                                                                                                                                                    |
+| ---- | ------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A-01 | High   | `--password` never reached `pg_dump` / `pg_restore`; local mode hung on the password prompt, docker mode failed.               | `9f137bb`: builders pass the password as `PGPASSWORD`, `DockerCommandExecutor` forwards it with `docker exec -e PGPASSWORD` (value stays off argv).    |
+| A-02 | High   | A dump that failed with EEXIST deleted the pre-existing backup file.                                                           | `9f137bb`: `BackupEngineImpl` removes the file only when this attempt created it, never on EEXIST.                                                     |
+| A-04 | Medium | `-e docker` without `-c` was accepted in `backup`, `restore` and `connection`.                                                 | `410487e` (backup), `e6d0b8f` (restore, connection): `container` is required when `execution` is `docker`. E2e tests unmarked in `f843a33`.            |
 
 ## Observations (no failing test: spec allows it or not decided)
 
@@ -35,4 +42,4 @@ Severity: **High** = data loss or hang, **Medium** = wrong behaviour against the
 
 - Tests that need the docker databases are in the `integration-db` project (`*.db.integration.test.ts`, `npm run test:integration:db`). `npm test` runs only `unit` and `integration`, so CI does not need docker.
 - Local-mode postgres tests need `pg_dump` on `PATH`; without it they are skipped with a warning.
-- Local-mode tests authenticate with `PGPASSWORD` (the only working channel, see A-01) and set it with `vi.stubEnv`, so the real environment is never changed.
+- Local-mode tests authenticate with `PGPASSWORD` and set it with `vi.stubEnv`, so the real environment is never changed.
