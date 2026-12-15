@@ -1,15 +1,88 @@
 {
-  "exitCode": 0,
-  "wallMs": 272.28,
-  "cpuUserMs": 4.29,
-  "cpuSystemMs": 1.65,
-  "memoryBeforeMB": {
-    "rss": 40.42,
-    "heapUsed": 4.93
-  },
-  "memoryAfterMB": {
-    "rss": 42.07,
-    "heapUsed": 5.13
-  },
-  "profilesDir": "/Users/taras/projects/casker/bench/results/baseline/profiles"
+  "mode": "read",
+  "runsPerScenario": 30,
+  "warmupRuns": 3,
+  "scenarios": {
+    "S1": {
+      "args": ["--version"],
+      "failures": 0,
+      "wall": {
+        "count": 30,
+        "minMs": 205.08,
+        "maxMs": 289.14,
+        "meanMs": 216.55,
+        "stddevMs": 18.61,
+        "p50Ms": 211.17,
+        "p95Ms": 277.35,
+        "p99Ms": 289.14
+      },
+      "cpuUserMs": 194.75,
+      "cpuSystemMs": 39.43,
+      "cpuMs": 234.82,
+      "mainThreadCpuMs": 200.88,
+      "waitMs": 9.47,
+      "mainThreadCpuShare": 0.95,
+      "maxRssMB": {
+        "p50": 55.81,
+        "max": 56.41
+      },
+      "heapUsedMB": 7.86,
+      "heapTotalMB": 12.38,
+      "profilesDir": "/Users/taras/projects/casker/bench/results/baseline/profiles/S1"
+    },
+    "S2": {
+      "args": ["backup", "list", "--limit", "50", "--json"],
+      "failures": 0,
+      "wall": {
+        "count": 30,
+        "minMs": 388.73,
+        "maxMs": 480.8,
+        "meanMs": 406.62,
+        "stddevMs": 24.2,
+        "p50Ms": 397.72,
+        "p95Ms": 467.62,
+        "p99Ms": 480.8
+      },
+      "cpuUserMs": 390.39,
+      "cpuSystemMs": 68.68,
+      "cpuMs": 458.77,
+      "mainThreadCpuMs": 383.18,
+      "waitMs": 13.41,
+      "mainThreadCpuShare": 0.96,
+      "maxRssMB": {
+        "p50": 69.39,
+        "max": 70.35
+      },
+      "heapUsedMB": 11.08,
+      "heapTotalMB": 18.63,
+      "profilesDir": "/Users/taras/projects/casker/bench/results/baseline/profiles/S2"
+    },
+    "S4": {
+      "args": ["backup", "list", "--all", "--json"],
+      "failures": 0,
+      "wall": {
+        "count": 30,
+        "minMs": 466.25,
+        "maxMs": 553.63,
+        "meanMs": 489.62,
+        "stddevMs": 24.66,
+        "p50Ms": 478.25,
+        "p95Ms": 543.64,
+        "p99Ms": 553.63
+      },
+      "cpuUserMs": 466.06,
+      "cpuSystemMs": 79.72,
+      "cpuMs": 546.37,
+      "mainThreadCpuMs": 457.37,
+      "waitMs": 19.94,
+      "mainThreadCpuShare": 0.96,
+      "maxRssMB": {
+        "p50": 94.6,
+        "max": 96.49
+      },
+      "heapUsedMB": 22.58,
+      "heapTotalMB": 32.16,
+      "profilesDir": "/Users/taras/projects/casker/bench/results/baseline/profiles/S4"
+    }
+  }
 }
