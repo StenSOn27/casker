@@ -30,11 +30,17 @@ export function summarizeSamples(samplesMs) {
   };
 }
 
-export function runCliCommand(args, envOverrides = {}) {
+// nodeArgs (e.g. --import, --cpu-prof) go to the node process running the CLI,
+// so they need the built dist entry point.
+export function runCliCommand(args, envOverrides = {}, nodeArgs = []) {
   const binPath = resolve('dist/bootstrap/bin/run.js');
-  const command = existsSync(binPath) ? process.execPath : 'npx';
-  const commandArgs = existsSync(binPath)
-    ? [binPath, ...args]
+  const hasDist = existsSync(binPath);
+  if (nodeArgs.length && !hasDist) {
+    throw new Error('dist/ is missing: run `npm run build` before profiling');
+  }
+  const command = hasDist ? process.execPath : 'npx';
+  const commandArgs = hasDist
+    ? [...nodeArgs, binPath, ...args]
     : ['tsx', 'src/bootstrap/bin/run.ts', ...args];
 
   const t0 = performance.now();

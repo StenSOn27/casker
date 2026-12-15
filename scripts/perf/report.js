@@ -17,7 +17,10 @@ for (const name of ['S1', 'S2', 'S4']) {
 const profFile = resolve(dir, 'profile.json');
 if (existsSync(profFile)) {
   const prof = readJson(profFile);
-  console.log(
-    `\n## Profile\n- wallMs=${prof.wallMs}ms, cpuUserMs=${prof.cpuUserMs}ms, cpuSystemMs=${prof.cpuSystemMs}ms, rssAfter=${prof.memoryAfterMB.rss}MB`,
-  );
+  console.log(`\n## Profile (CLI process, median of ${prof.runsPerScenario} runs)`);
+  for (const [name, s] of Object.entries(prof.scenarios ?? {})) {
+    console.log(
+      `- **${name}**: wall=${s.wall.p50Ms}ms, mainThreadCpu=${s.mainThreadCpuMs}ms, wait=${s.waitMs}ms (cpu share ${s.mainThreadCpuShare}), processCpu=${s.cpuMs}ms (user ${s.cpuUserMs} / sys ${s.cpuSystemMs}), maxRss=${s.maxRssMB.p50}MB (max ${s.maxRssMB.max}), heapUsed=${s.heapUsedMB}MB, failures=${s.failures}`,
+    );
+  }
 }
