@@ -1,0 +1,88 @@
+{
+  "mode": "read",
+  "runsPerScenario": 30,
+  "warmupRuns": 3,
+  "scenarios": {
+    "S1": {
+      "args": ["--version"],
+      "failures": 0,
+      "wall": {
+        "count": 30,
+        "minMs": 204.94,
+        "maxMs": 289.87,
+        "meanMs": 215.8,
+        "stddevMs": 17.96,
+        "p50Ms": 210.19,
+        "p95Ms": 270.83,
+        "p99Ms": 289.87
+      },
+      "cpuUserMs": 193.81,
+      "cpuSystemMs": 39.12,
+      "cpuMs": 233.04,
+      "mainThreadCpuMs": 200.46,
+      "waitMs": 9.54,
+      "mainThreadCpuShare": 0.95,
+      "maxRssMB": {
+        "p50": 55.73,
+        "max": 56.29
+      },
+      "heapUsedMB": 7.88,
+      "heapTotalMB": 12.38,
+      "profilesDir": "/Users/taras/projects/casker/bench/results/after-created-at-index/profiles/S1"
+    },
+    "S2": {
+      "args": ["backup", "list", "--limit", "50", "--json"],
+      "failures": 0,
+      "wall": {
+        "count": 30,
+        "minMs": 373.37,
+        "maxMs": 487.25,
+        "meanMs": 395.85,
+        "stddevMs": 29.82,
+        "p50Ms": 383.9,
+        "p95Ms": 473.08,
+        "p99Ms": 487.25
+      },
+      "cpuUserMs": 378.09,
+      "cpuSystemMs": 67.78,
+      "cpuMs": 446.03,
+      "mainThreadCpuMs": 369.15,
+      "waitMs": 13.14,
+      "mainThreadCpuShare": 0.96,
+      "maxRssMB": {
+        "p50": 68.05,
+        "max": 68.67
+      },
+      "heapUsedMB": 11.08,
+      "heapTotalMB": 18.63,
+      "profilesDir": "/Users/taras/projects/casker/bench/results/after-created-at-index/profiles/S2"
+    },
+    "S4": {
+      "args": ["backup", "list", "--all", "--json"],
+      "failures": 0,
+      "wall": {
+        "count": 30,
+        "minMs": 465.99,
+        "maxMs": 556.53,
+        "meanMs": 486.66,
+        "stddevMs": 26.78,
+        "p50Ms": 476.03,
+        "p95Ms": 556.27,
+        "p99Ms": 556.53
+      },
+      "cpuUserMs": 464.12,
+      "cpuSystemMs": 79.33,
+      "cpuMs": 544.31,
+      "mainThreadCpuMs": 455.9,
+      "waitMs": 20.09,
+      "mainThreadCpuShare": 0.96,
+      "maxRssMB": {
+        "p50": 94.41,
+        "max": 94.93
+      },
+      "heapUsedMB": 22.58,
+      "heapTotalMB": 32.16,
+      "profilesDir": "/Users/taras/projects/casker/bench/results/after-created-at-index/profiles/S4"
+    }
+  }
+}
