@@ -3,7 +3,8 @@ import type { Logger } from '../../domain/interfaces/Logger.js';
 
 export class LoggerImpl implements Logger {
   log(message: string) {
-    const id = processContext.getStore()?.processId ?? '';
-    process.stderr.write(`[${id}] ${message}\n`);
+    const context = processContext.getStore();
+    const prefix = context ? `${context.processId} user=${context.user}` : '';
+    process.stderr.write(`[${prefix}] ${message}\n`);
   }
 }
