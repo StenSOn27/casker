@@ -157,6 +157,14 @@ describe('CreateBackupCommandHandler', () => {
       await expect(ctx.handler.handle(command())).rejects.toThrow('stat failed');
     });
 
+    it('does not record an unexpected engine error as a failed backup', async () => {
+      ctx.engineFactory.backup.mockRejectedValue(new Error('stat failed'));
+
+      await ctx.handler.handle(command()).catch(() => undefined);
+
+      expect(ctx.repository.saved).toEqual([]);
+    });
+
     it('fails for an unsupported database type', async () => {
       ctx.engineFactory.failWith = new UnsupportedDatabaseError('mysql');
 
