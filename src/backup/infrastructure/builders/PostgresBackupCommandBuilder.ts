@@ -1,5 +1,6 @@
 import type { CommandSpec } from '../../../shared/domain/interfaces/CommandExecutor.js';
 import type { PostgresConnectionProps } from '../../../shared/domain/value-objects/ConnectionConfig.js';
+import { postgresEnv } from '../../../shared/infrastructure/builders/postgresEnv.js';
 import type { BackupCommandBuilder } from '../../domain/interfaces/BackupCommandBuilder.js';
 
 export class PostgresBackupCommandBuilder implements BackupCommandBuilder<PostgresConnectionProps> {
@@ -17,7 +18,7 @@ export class PostgresBackupCommandBuilder implements BackupCommandBuilder<Postgr
         `${config.database}`,
         '-Fc',
       ],
-      env: config.password ? { PGPASSWORD: config.password } : {},
+      env: postgresEnv(config),
       stdoutFile: filePath,
     };
   }

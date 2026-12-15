@@ -144,7 +144,8 @@ for (const mode of availableModes()) {
       it('an unknown host: exit 1, no file, failed entry', async () => {
         await expectFailed(
           backupFlags(mode, database, outDir, { host: 'casker-no-such-host.invalid' }),
-          /translate host name|resolve/i,
+          // a DNS that answers every name turns this into a connect timeout (PGCONNECT_TIMEOUT)
+          /translate host name|resolve|timeout expired/i,
         );
 
         expect((await sandbox.history()).map((e) => e.status)).toEqual(['failed']);

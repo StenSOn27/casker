@@ -1,5 +1,6 @@
 import type { CommandSpec } from '../../../shared/domain/interfaces/CommandExecutor.js';
 import type { PostgresConnectionProps } from '../../../shared/domain/value-objects/ConnectionConfig.js';
+import { postgresEnv } from '../../../shared/infrastructure/builders/postgresEnv.js';
 import { RestoreCommandBuilder } from '../../domain/interfaces/RestoreCommandBuilder.js';
 
 export class PostgresRestoreCommandBuilder implements RestoreCommandBuilder<PostgresConnectionProps> {
@@ -20,7 +21,7 @@ export class PostgresRestoreCommandBuilder implements RestoreCommandBuilder<Post
         '--clean',
         '--if-exists',
       ],
-      env: config.password ? { PGPASSWORD: config.password } : {},
+      env: postgresEnv(config),
       stdinFile: filePath,
     };
   }

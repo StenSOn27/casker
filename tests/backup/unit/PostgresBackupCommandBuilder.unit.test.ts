@@ -60,4 +60,10 @@ describe('PostgresBackupCommandBuilder', () => {
 
     expect(spec.env).toMatchObject({ PGPASSWORD: 's3cret-pass' });
   });
+
+  it('limits how long pg_dump waits for an unreachable server (PGCONNECT_TIMEOUT)', () => {
+    const spec = builder.buildBackupCommandSpec(pgConnection(), 'f');
+
+    expect(spec.env).toMatchObject({ PGCONNECT_TIMEOUT: '10' });
+  });
 });
