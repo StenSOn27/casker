@@ -1,0 +1,4 @@
+* text=auto eol=lf
+Makefile eol=lf
+*.sh eol=lf
+*.js eol=lf
