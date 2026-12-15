@@ -8,6 +8,15 @@
 
 Every `casker backup` attempt, successful or failed, is recorded in a local history. Users need a way to look at that history: which backups exist, whether they succeeded, how big they are and why a failed one failed. `casker backup list` shows this history in a readable table for people, or as JSON for scripts.
 
+**Намір.** Список відкривають, щоб знайти останній нормальний бекап потрібної бази або зрозуміти, чому бекап не вийшов. Без нього історія лежить у локальній базі, і подивитись її можна тільки руками через SQL.
+
+**Мої критерії готовності:**
+- Без прапорців `backup list` показує не більше 10 останніх записів, найновіші зверху.
+- У кожному рядку видно id, статус, базу, СУБД, час і розмір; під failed-рядком виводиться причина помилки.
+- `--all` прибирає ліміт і показує всю історію; `--status` і `--driver` разом із `--all` теж фільтрують.
+- `--json` виводить ті самі записи з усіма полями як валідний JSON, який можна передати в `jq`.
+- Якщо записів немає, у табличному режимі виводиться `No backups found.`, а не порожня таблиця чи помилка.
+
 ## 2. Goals and Non-Goals
 
 **Goals:**
