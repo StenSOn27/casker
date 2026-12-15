@@ -40,8 +40,8 @@ export default abstract class ConnectionCliCommand extends HandlerCliCommand<
   static override flags = flags;
 
   static constraints: (typeof Command)['constraints'] = [
-    Constraints.flag('container')
-      .is.dependentOn('execution')
+    Constraints.flag('execution')
+      .is.dependentOn('container')
       .when.thisIsTrue((flags): boolean => {
         return flags.execution === 'docker';
       }),
