@@ -1,4 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
+import { userInfo } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -99,6 +100,7 @@ for (const mode of availableModes()) {
         'restore finished status=success',
       ]);
       expect(new Set(restoreLogs.map((l) => l.id)).size).toBe(1);
+      expect(new Set(restoreLogs.map((l) => l.user))).toEqual(new Set([userInfo().username]));
 
       // 5. the data is exactly what was backed up
       expect(await items(database)).toBe(ORIGINAL);

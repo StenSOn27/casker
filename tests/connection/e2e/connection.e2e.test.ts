@@ -1,3 +1,4 @@
+import { userInfo } from 'node:os';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   availableModes,
@@ -42,6 +43,7 @@ for (const mode of availableModes()) {
         'connection check finished status=ok',
       ]);
       expect(new Set(logs.map((l) => l.id)).size).toBe(1);
+      expect(new Set(logs.map((l) => l.user))).toEqual(new Set([userInfo().username]));
     });
 
     it('still prints OK for a wrong password, user and database (the check does not authenticate)', async () => {
