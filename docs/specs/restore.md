@@ -8,6 +8,14 @@
 
 Restoring a database from a backup normally requires knowing the right native tool, its flags and where the database runs (on the host or inside a Docker container). `casker restore` gives one uniform CLI command that loads a backup file created by `casker backup` into an existing database, regardless of whether the native tools are installed locally or only inside a container.
 
+**Намір.** Restore запускають, коли після змін усе посипалось або треба локально підняти копію даних. Найстрашніше тут затерти базу не тим бекапом або лишитися з напіввідновленою базою.
+
+**Мої критерії готовності:**
+- `pg_restore` завершився з кодом 0, а дані в базі такі самі, як у бекапі.
+- Повторний restore того самого файлу теж проходить, бо `pg_restore` запускається з `--clean --if-exists`.
+- Якщо файлу немає, casker падає з `ENOENT` ще під час відкриття файлу (`BaseCommandExecutor` відкриває його до `spawn`), тож `pg_restore` не запускається і база не змінюється. Перевірено прогоном: `restore -f /nonexistent/file.dump` на свідомо неіснуючий хост дає `ENOENT ... open`, а не помилку з'єднання.
+- Якщо файл битий, `pg_restore` падає, і casker завершується з помилкою `Restore failed: ...`.
+
 ## 2. Goals
 
 - Restore a single database from a backup file with one CLI command.

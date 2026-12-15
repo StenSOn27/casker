@@ -8,6 +8,15 @@
 
 Before running a backup or restore, a user wants a quick way to know whether the target database server is reachable, from the same place the other commands run (on the host or inside a Docker container). `casker connection` gives one uniform command for this check, regardless of whether the native tools are installed locally or only inside a container.
 
+**Намір.** Збереженого підключення поки немає, тому `connection` просто дає перед бекапом чи restore швидко перевірити, чи правильні хост, порт і контейнер, навіть без `pg_isready` на машині. Перевіряється тільки те, чи сервер приймає з'єднання, тож пароль необов'язковий, і з неправильним паролем теж буде `OK`.
+
+**Мої критерії готовності:**
+- Для живого сервера команда виводить `OK` і завершується з кодом 0.
+- Для неправильного хоста чи порту виводиться зрозуміла помилка `Connection failed: ...` з кодом виходу `pg_isready`, без стектрейсу, а сама команда завершується з ненульовим кодом.
+- З `-e docker -c <контейнер>` перевірка йде з контейнера й не потребує `pg_isready` на хості.
+- Пароль не обов'язковий: команда без `-P` працює так само, як із ним.
+- `-e docker` без `-c` відхиляється ще на розборі прапорців (`Flag --execution requires ... --container`), до будь-якого запуску `docker`.
+
 ## 2. Goals and Non-Goals
 
 **Goals:**

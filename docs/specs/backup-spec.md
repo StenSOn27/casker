@@ -8,6 +8,14 @@
 
 Creating a database backup normally means remembering the right native tool, its flags and where the database runs (on the host or inside a Docker container). `casker backup` gives one uniform CLI command that creates a backup file for a database connection, regardless of whether the native tools are installed locally or only inside a container. Each attempt, successful or failed, is recorded in the backup history.
 
+**Намір.** Руками через `pg_dump` треба пам'ятати прапорці, мати його на машині або писати `docker exec`, а потім ніде не видно, що й коли бекапилось і чому впало. `casker backup` робить це однією командою для local і docker, сам називає файл і записує кожну спробу в історію.
+
+**Мої критерії готовності:**
+- Бекап вдався: `pg_dump` завершився з кодом 0, файл існує, а в історії є запис `success` з ненульовим розміром.
+- Файл читається через `pg_restore`. casker цього сам не перевіряє, це ручна перевірка: `pg_restore --list <файл>` виводить список об'єктів без помилки.
+- Якщо `pg_dump` впав посередині, недороблений файл видаляється, в історію йде `failed` із причиною, а команда завершується з ненульовим кодом.
+- Однаково працює з `-e local` і з `-e docker -c <контейнер>`.
+
 ## 2. Goals
 
 - Create a backup file of a single database with one CLI command.
