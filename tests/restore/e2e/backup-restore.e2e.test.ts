@@ -307,9 +307,7 @@ describe('casker restore: flag validation', () => {
     expect(result.stderr).toContain('Unsupported database type: mysql');
   });
 
-  // KNOWN DEFECT (audit A-04): the container constraint never requires the flag.
-  // Remove `.fails` once fixed.
-  it.fails('-e docker without -c is rejected before running (exit 2)', async () => {
+  it('-e docker without -c is rejected before running (exit 2)', async () => {
     const result = await sandbox.run([
       'restore',
       ...restoreFlags('docker', 'shop', 'dump.file', { container: null }),
