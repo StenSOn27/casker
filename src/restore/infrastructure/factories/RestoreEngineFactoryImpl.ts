@@ -10,6 +10,7 @@ import { RestoreEngineFactory } from '../../domain/factories/RestoreEngineFactor
 import type { CommandExecutor } from '../../../shared/domain/interfaces/CommandExecutor.js';
 import type { RestoreEngine } from '../../domain/interfaces/RestoreEngine.js';
 import { RestoreEngineImpl } from '../engines/RestoreEngineImpl.js';
+import type { Logger } from '../../../shared/domain/interfaces/Logger.js';
 
 // @ts-expect-error TS2741: mysql engine is not implemented yet
 const builders: Record<DriverType, RestoreCommandBuilder<DatabaseConnectionProps>> = {
@@ -18,9 +19,16 @@ const builders: Record<DriverType, RestoreCommandBuilder<DatabaseConnectionProps
 };
 
 export class RestoreEngineFactoryImpl extends RestoreEngineFactory {
+  private logger: Logger;
+
+  constructor(logger: Logger) {
+    super();
+    this.logger = logger;
+  }
+
   async create(type: DriverType, executor: CommandExecutor): Promise<RestoreEngine> {
     const builder = builders[type];
     if (!builder) throw new UnsupportedDatabaseError(type);
-    return new RestoreEngineImpl(executor, builder);
+    return new RestoreEngineImpl(executor, builder, this.logger);
   }
 }

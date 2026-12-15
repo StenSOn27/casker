@@ -156,3 +156,15 @@ export function availableModes(): Mode[] {
 }
 
 export const BACKUP_ID_OUTPUT = /^Backup created successfully! Backup ID: ([0-9a-f-]{36})\n$/;
+
+export interface ProcessLogLine {
+  id: string;
+  message: string;
+}
+
+export function processLogLines(stderr: string): ProcessLogLine[] {
+  return [...stderr.matchAll(/^\[([0-9a-f-]{36})\] (.*)$/gm)].map((m) => ({
+    id: m[1]!,
+    message: m[2]!,
+  }));
+}

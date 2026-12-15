@@ -7,6 +7,7 @@ import {
   backupFlags,
   createSandbox,
   modeEnv,
+  processLogLines,
   restoreFlags,
 } from '../../support/cli.js';
 import type { CliSandbox } from '../../support/cli.js';
@@ -90,6 +91,14 @@ for (const mode of availableModes()) {
       expect(restoreResult.code).toBe(0);
       expect(restoreResult.stdout).toBe('Database restored successfully!\n');
       expect(restoreResult.stderr).toMatch(/pg_restore:/); // verbose progress is passed through
+      const restoreLogs = processLogLines(restoreResult.stderr);
+      expect(restoreLogs.map((l) => l.message)).toEqual([
+        `restore started db=${database} file=${file}`,
+        `load started file=${file}`,
+        'load finished',
+        'restore finished status=success',
+      ]);
+      expect(new Set(restoreLogs.map((l) => l.id)).size).toBe(1);
 
       // 5. the data is exactly what was backed up
       expect(await items(database)).toBe(ORIGINAL);
@@ -166,6 +175,8 @@ for (const mode of availableModes()) {
         expect(result.stdout).toBe('');
         expect(result.stderr).toContain('RestoreFailedError');
         expect(result.stderr).toContain('ENOENT');
+        expect(result.stderr).toContain('load failed');
+        expect(result.stderr).toContain('restore finished status=failed');
         expect(await items(database)).toBe(ORIGINAL);
       });
 
