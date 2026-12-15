@@ -4,6 +4,7 @@ import type { DriverType } from '../../../shared/domain/value-objects/Connection
 import type { ExecutionTarget } from '../../../shared/domain/factories/CommandExecutorFactory.js';
 import type { ConnectionCommand } from '../../application/commands/ConnectionCommand.js';
 import { HandlerCliCommand } from '../../../shared/presentation/cli/HandlerCliCommand.js';
+import { manifestSafeConstraints } from '../../../shared/presentation/cli/manifestSafeConstraints.js';
 
 const flags = {
   type: Flags.custom<DriverType>({
@@ -39,13 +40,13 @@ export default abstract class ConnectionCliCommand extends HandlerCliCommand<
   static override description = 'Test connection to target database';
   static override flags = flags;
 
-  static constraints: (typeof Command)['constraints'] = [
+  static constraints: (typeof Command)['constraints'] = manifestSafeConstraints([
     Constraints.flag('execution')
       .is.dependentOn('container')
       .when.thisIsTrue((flags): boolean => {
         return flags.execution === 'docker';
       }),
-  ];
+  ]);
 
   protected async parseFlags(): Promise<ConnectionFlags> {
     return (await this.parse(ConnectionCliCommand)).flags;

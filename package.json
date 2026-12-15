@@ -20,7 +20,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node -e \"fs.cpSync('src/backup/infrastructure/persistance/migrations','dist/backup/infrastructure/persistance/migrations',{recursive:true,filter:(s)=>!s.endsWith('.ts')&&!s.endsWith('snapshot.json')})\" && node scripts/write-build-info.mjs",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node -e \"fs.cpSync('src/backup/infrastructure/persistance/migrations','dist/backup/infrastructure/persistance/migrations',{recursive:true,filter:(s)=>!s.endsWith('.ts')&&!s.endsWith('snapshot.json')})\" && node scripts/write-build-info.mjs && oclif manifest",
     "db:generate": "drizzle-kit generate --config src/bootstrap/drizzle.config.ts",
     "perf:seed": "node scripts/perf/seed.js",
     "perf:load": "npm run build && npm run perf:seed && node scripts/perf/bench.js && node scripts/perf/footprint.js && node scripts/perf/report.js",
@@ -98,7 +98,7 @@
     "spawn-sync@1.0.15": true,
     "esbuild@0.28.2": true
   },
-  "files": ["dist"],
+  "files": ["dist", "oclif.manifest.json"],
   "oclif": {
     "bin": "casker",
     "dirname": "casker",
