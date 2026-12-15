@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import type { DriverType } from '../../../shared/domain/value-objects/ConnectionConfig.js';
 
 export type Status = 'success' | 'failed';
@@ -39,7 +39,15 @@ export class BackupResult {
     sizeBytes: number,
     name: string,
   ): BackupResult {
-    return new BackupResult(uuidv4(), driverType, filePath, sizeBytes, 'success', name, new Date());
+    return new BackupResult(
+      randomUUID(),
+      driverType,
+      filePath,
+      sizeBytes,
+      'success',
+      name,
+      new Date(),
+    );
   }
 
   static failed(
@@ -49,7 +57,7 @@ export class BackupResult {
     errorMessage: string,
   ): BackupResult {
     return new BackupResult(
-      uuidv4(),
+      randomUUID(),
       driverType,
       filePath,
       0,
