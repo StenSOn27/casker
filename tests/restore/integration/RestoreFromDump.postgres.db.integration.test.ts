@@ -34,7 +34,12 @@ describe('restore from a dump file (docker mode, real postgres)', () => {
   let dir: string;
   let history: TestHistory;
   const executors = new CommandExecutorFactoryImpl();
-  const restoreHandler = new RestoreCommandHandler(new RestoreEngineFactoryImpl(), executors);
+  const silentLogger = { log: () => {} };
+  const restoreHandler = new RestoreCommandHandler(
+    new RestoreEngineFactoryImpl(silentLogger),
+    executors,
+    silentLogger,
+  );
 
   const restore = (filePath: string) =>
     restoreHandler.handle({ ...target('docker', database), backupFilePath: filePath });

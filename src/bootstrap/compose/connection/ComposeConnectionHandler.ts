@@ -3,11 +3,13 @@ import { ConnectionCommandHandler } from '../../../connection/application/comman
 import type { CommandHandler } from '../../../shared/application/handlers/CommandHandler.js';
 import type { CommandExecutorFactory } from '../../../shared/domain/factories/CommandExecutorFactory.js';
 import type { ConnectionCommand } from '../../../connection/application/commands/ConnectionCommand.js';
+import { LoggerImpl } from '../../../shared/infrastructure/logger/LoggerImpl.js';
 
 export function composeConnectionHandler(
   executorFactory: CommandExecutorFactory,
 ): CommandHandler<ConnectionCommand, void> {
-  const engineFactory = new ConnectionEngineFactoryImpl();
+  const logger = new LoggerImpl();
+  const engineFactory = new ConnectionEngineFactoryImpl(logger);
 
-  return new ConnectionCommandHandler(engineFactory, executorFactory);
+  return new ConnectionCommandHandler(engineFactory, executorFactory, logger);
 }

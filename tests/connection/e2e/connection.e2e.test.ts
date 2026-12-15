@@ -1,5 +1,11 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { availableModes, connectionFlags, createSandbox, modeEnv } from '../../support/cli.js';
+import {
+  availableModes,
+  connectionFlags,
+  createSandbox,
+  modeEnv,
+  processLogLines,
+} from '../../support/cli.js';
 import type { CliSandbox } from '../../support/cli.js';
 import { pgSettings, requirePostgres } from '../../support/postgres.js';
 
@@ -28,7 +34,14 @@ for (const mode of availableModes()) {
 
       expect(result.code).toBe(0);
       expect(result.stdout).toBe('OK\n');
-      expect(result.stderr).toBe('');
+      const logs = processLogLines(result.stderr);
+      expect(logs.map((l) => l.message)).toEqual([
+        expect.stringMatching(/^connection check started host=\S+ port=\d+$/),
+        'probe started',
+        'probe finished',
+        'connection check finished status=ok',
+      ]);
+      expect(new Set(logs.map((l) => l.id)).size).toBe(1);
     });
 
     it('still prints OK for a wrong password, user and database (the check does not authenticate)', async () => {
@@ -47,6 +60,8 @@ for (const mode of availableModes()) {
       expect(result.stdout).toBe('');
       expect(result.stderr).toContain('ConnectionFailedError');
       expect(result.stderr).toMatch(/Connection failed: .*exited with code 2/);
+      expect(result.stderr).toContain('probe failed');
+      expect(result.stderr).toContain('connection check finished status=failed');
     });
 
     it('exits 1 for a host name that does not resolve', async () => {
