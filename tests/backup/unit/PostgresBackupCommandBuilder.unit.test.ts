@@ -55,9 +55,7 @@ describe('PostgresBackupCommandBuilder', () => {
     expect(spec.args.join(' ')).not.toContain('s3cret-pass');
   });
 
-  // KNOWN DEFECT (audit A-01): the password flag is parsed but never handed to pg_dump.
-  // Remove `.fails` once fixed.
-  it.fails('hands the connection password to pg_dump (PGPASSWORD)', () => {
+  it('hands the connection password to pg_dump (PGPASSWORD)', () => {
     const spec = builder.buildBackupCommandSpec(pgConnection({ password: 's3cret-pass' }), 'f');
 
     expect(spec.env).toMatchObject({ PGPASSWORD: 's3cret-pass' });

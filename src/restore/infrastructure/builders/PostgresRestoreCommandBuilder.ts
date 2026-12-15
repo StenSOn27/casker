@@ -20,7 +20,7 @@ export class PostgresRestoreCommandBuilder implements RestoreCommandBuilder<Post
         '--clean',
         '--if-exists',
       ],
-      env: {},
+      env: config.password ? { PGPASSWORD: config.password } : {},
       stdinFile: filePath,
     };
   }

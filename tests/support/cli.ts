@@ -135,7 +135,7 @@ export function connectionFlags(mode: Mode, database: string, o: FlagOptions = {
   return flags;
 }
 
-/** Env needed by host tools: the only way to give them the password today (audit A-01). */
+/** Env for host tools in local mode: PGPASSWORD for the test server. */
 export function modeEnv(mode: Mode): Record<string, string> {
   return mode === 'local' ? { PGPASSWORD: pgSettings().password } : {};
 }

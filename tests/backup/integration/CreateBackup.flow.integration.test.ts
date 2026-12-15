@@ -114,24 +114,20 @@ describe('create backup: handler + engine + real history (sqlite)', () => {
     expect(history[0]?.getFilePath()).toContain(dir);
   });
 
-  // KNOWN DEFECT (audit A-02): the catch block deletes the pre-existing file. Remove `.fails` once fixed.
-  it.fails(
-    'a failed attempt is recorded, the existing backup with the same name stays intact',
-    async () => {
-      vi.useFakeTimers({ toFake: ['Date'] });
-      vi.setSystemTime(new Date('2026-11-24T12:00:00.000Z'));
-      const existing = join(dir, 'postgresql-shop-2026-11-24T12-00-00-000Z.dump');
-      await mkdir(dir, { recursive: true });
-      await writeFile(existing, 'OLD');
+  it('a failed attempt is recorded, the existing backup with the same name stays intact', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-24T12:00:00.000Z'));
+    const existing = join(dir, 'postgresql-shop-2026-11-24T12-00-00-000Z.dump');
+    await mkdir(dir, { recursive: true });
+    await writeFile(existing, 'OLD');
 
-      await expect(handlerFor(`process.stdout.write('NEW')`).handle(command())).rejects.toThrow();
+    await expect(handlerFor(`process.stdout.write('NEW')`).handle(command())).rejects.toThrow();
 
-      expect(await readFile(existing, 'utf8')).toBe('OLD');
-      const history = await repository.getAll();
-      expect(history).toHaveLength(1);
-      expect(history[0]?.getStatus()).toBe('failed');
-    },
-  );
+    expect(await readFile(existing, 'utf8')).toBe('OLD');
+    const history = await repository.getAll();
+    expect(history).toHaveLength(1);
+    expect(history[0]?.getStatus()).toBe('failed');
+  });
 
   it('every attempt, successful or failed, shows up in the history list', async () => {
     await handlerFor(`process.stdout.write('ok')`).handle(command());

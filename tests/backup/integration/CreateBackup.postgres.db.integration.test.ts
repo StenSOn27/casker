@@ -271,9 +271,7 @@ for (const mode of MODES) {
         expect(entries[0]?.getSizeBytes()).toBe(0);
       });
 
-      // KNOWN DEFECT (audit A-02): the engine's catch deletes the pre-existing file.
-      // Remove `.fails` once fixed.
-      it.fails('keeps the existing file exactly as it was', async () => {
+      it('keeps the existing file exactly as it was', async () => {
         const existing = await seedExistingBackup();
 
         await attempt();
@@ -297,9 +295,7 @@ for (const mode of MODES) {
       // is not run here: pg_dump then waits for an interactive "Password:" prompt and
       // hangs. It is covered at builder level in PostgresBackupCommandBuilder.unit.test.ts.
       if (mode === 'docker') {
-        // KNOWN DEFECT (audit A-01): the password never reaches pg_dump inside the container.
-        // Remove `.fails` once fixed.
-        it.fails('uses the password of the connection for a non-trusted host', async () => {
+        it('uses the password of the connection for a non-trusted host', async () => {
           await run({ password: pgSettings().password, host: await containerHostname() });
 
           expect((await history.repository.getAll())[0]?.getStatus()).toBe('success');
