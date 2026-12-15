@@ -79,9 +79,7 @@ for (const mode of availableModes()) {
         expect(result.stderr).toContain('ConnectionFailedError');
       });
 
-      // KNOWN DEFECT (audit A-04): the container constraint never requires the flag.
-      // Remove `.fails` once fixed.
-      it.fails('rejects -e docker without -c before running anything', async () => {
+      it('rejects -e docker without -c before running anything', async () => {
         const result = await connection(connectionFlags(mode, DB(), { container: null }));
 
         expect(result.code).toBe(2);

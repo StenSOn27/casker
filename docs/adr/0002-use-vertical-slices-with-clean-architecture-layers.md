@@ -50,7 +50,7 @@ feature slice and is the only place allowed to depend on all slices, their layer
 `infrastructure`) and `shared`. No slice depends on `bootstrap`. The connection to the SQLite history
 database (see [ADR-0007](0007-use-drizzle-orm-with-node-sqlite-for-backup-history.md)) is created and
 initialized in `bootstrap`; the `DataSource` class itself lives in `shared`.
-`shared/presentation/bin/run.js` is only the launcher that starts oclif.
+`bootstrap/bin/run.js` is only the launcher that starts oclif.
 
 **Inside each slice: Clean Architecture layers.**
 
@@ -110,7 +110,7 @@ enforce this but is not set up yet.
 
 - Slices: `src/backup`, `src/restore`, `src/connection`, `src/shared`
 - Composition root and entry point: `src/bootstrap` (contains the oclif `init` hook;
-  `src/shared/presentation/bin/run.js` only launches oclif)
+  `src/bootstrap/bin/run.js` only launches oclif)
 - Related: [ADR-0001](0001-use-oclif-with-explicit-command-registry.md) (oclif commands live in each
   slice's `presentation/cli/`)
 - Related: [ADR-0003](0003-use-bootstrap-composition-root-with-manual-wiring.md) (composition root
