@@ -110,9 +110,6 @@
     },
     "helpOptions": {
       "flagSortOrder": "none"
-    },
-    "hooks": {
-      "init": ["./dist/bootstrap/hooks/init/ApplicationInitialize.js"]
     }
   }
 }

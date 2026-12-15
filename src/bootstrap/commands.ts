@@ -10,35 +10,48 @@ import CreateBackupCliCommand from '../backup/presentation/cli/CreateBackupCliCo
 import ListBackupCliCommand from '../backup/presentation/cli/ListBackupCliCommand.js';
 import ConnectionCliCommand from '../connection/presentation/cli/ConnectionCliCommand.js';
 import RestoreCliCommand from '../restore/presentation/cli/RestoreCliCommand.js';
-import { CommandExecutorFactoryImpl } from '../shared/infrastructure/factories/CommandExecutorFactoryImpl.js';
-import { composeCreateBackupHandler } from './compose/backup/ComposeCreateBackup.js';
-import { composeListBackupHandler } from './compose/backup/ComposeListBackup.js';
-import { composeConnectionHandler } from './compose/connection/ComposeConnectionHandler.js';
-import { composeRestoreHandler } from './compose/restore/ComposeRestoreHandler.js';
+import type { CommandExecutorFactory } from '../shared/domain/factories/CommandExecutorFactory.js';
 
-const executorFactory = new CommandExecutorFactoryImpl();
+// Composition roots are imported only inside createHandler(), so a command
+// loads its own dependency graph (drizzle, engines, executors) and nothing
+// else; `--help` and `--version` load none of them.
+
+let executorFactory: Promise<CommandExecutorFactory> | undefined;
+
+function getExecutorFactory(): Promise<CommandExecutorFactory> {
+  executorFactory ??=
+    import('../shared/infrastructure/factories/CommandExecutorFactoryImpl.js').then(
+      ({ CommandExecutorFactoryImpl }) => new CommandExecutorFactoryImpl(),
+    );
+  return executorFactory;
+}
 
 class CreateBackup extends CreateBackupCliCommand {
-  protected createHandler(): Handler<CreateBackupCommand, string> {
-    return composeCreateBackupHandler(executorFactory);
+  protected async createHandler(): Promise<Handler<CreateBackupCommand, string>> {
+    const { composeCreateBackupHandler } = await import('./compose/backup/ComposeCreateBackup.js');
+    return composeCreateBackupHandler(await getExecutorFactory());
   }
 }
 
 class ListBackup extends ListBackupCliCommand {
-  protected createHandler(): Handler<ListBackupQuery, BackupListItem[]> {
+  protected async createHandler(): Promise<Handler<ListBackupQuery, BackupListItem[]>> {
+    const { composeListBackupHandler } = await import('./compose/backup/ComposeListBackup.js');
     return composeListBackupHandler();
   }
 }
 
 class Restore extends RestoreCliCommand {
-  protected createHandler(): Handler<RestoreCommand, void> {
-    return composeRestoreHandler(executorFactory);
+  protected async createHandler(): Promise<Handler<RestoreCommand, void>> {
+    const { composeRestoreHandler } = await import('./compose/restore/ComposeRestoreHandler.js');
+    return composeRestoreHandler(await getExecutorFactory());
   }
 }
 
 class Connection extends ConnectionCliCommand {
-  protected createHandler(): Handler<ConnectionCommand, void> {
-    return composeConnectionHandler(executorFactory);
+  protected async createHandler(): Promise<Handler<ConnectionCommand, void>> {
+    const { composeConnectionHandler } =
+      await import('./compose/connection/ComposeConnectionHandler.js');
+    return composeConnectionHandler(await getExecutorFactory());
   }
 }
 

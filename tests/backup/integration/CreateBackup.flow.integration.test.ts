@@ -20,7 +20,7 @@ import {
   pgConnection,
   removeDir,
 } from '../../support/fixtures.js';
-import { MIGRATIONS_DIR } from '../../../src/bootstrap/hooks/init/ApplicationInitialize.js';
+import { MIGRATIONS_DIR } from '../../../src/bootstrap/history.js';
 
 /** Real engine, but running `node -e <script>` instead of pg_dump. */
 class ScriptEngineFactory extends BackupEngineFactory {

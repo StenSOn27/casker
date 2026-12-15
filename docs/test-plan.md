@@ -198,7 +198,7 @@ Tests for G1-G7 will first pin the current behaviour (marked `// current behavio
 
 ## 5. Bootstrap
 
-- `ApplicationInitialize` hook — integration: `initialize` then `runMigrations`; second run on the same data dir is safe
+- `getHistoryDatabase()` (`src/bootstrap/history.ts`) — integration: opens the DB and runs migrations once, on first use; second run on the same data dir is safe
 - `COMMANDS` registry — integration: keys `backup`, `backup:list`, `restore`, `connection`; each class `createHandler()` returns the matching handler type (after `dataSource.initialize()` for the sqlite-backed ones)
 - `compose*` functions — unit/integration: wire the expected handler class with the given executor factory
 

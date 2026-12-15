@@ -6,7 +6,7 @@ import { DataSource } from '../../../src/shared/infrastructure/persistance/confi
 import { BackupResultRepositoryImpl } from '../../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
 import { createTestHistory, closeDataSource } from '../../support/sqlite.js';
 import type { TestHistory } from '../../support/sqlite.js';
-import { MIGRATIONS_DIR } from '../../../src/bootstrap/hooks/init/ApplicationInitialize.js';
+import { MIGRATIONS_DIR } from '../../../src/bootstrap/history.js';
 
 /** A stored entry with a controlled creation time (minutes after a fixed origin). */
 function entry(

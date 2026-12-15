@@ -2,7 +2,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { BackupResultRepositoryImpl } from '../../src/backup/infrastructure/persistance/repositories/BackupResultRepositoryImpl.js';
 import { DataSource } from '../../src/shared/infrastructure/persistance/config/data-source.js';
 import { makeTempDir, removeDir } from './fixtures.js';
-import { MIGRATIONS_DIR } from '../../src/bootstrap/hooks/init/ApplicationInitialize.js';
+import { MIGRATIONS_DIR } from '../../src/bootstrap/history.js';
 
 export interface TestHistory {
   dir: string;
