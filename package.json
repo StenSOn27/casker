@@ -23,8 +23,11 @@
     "build": "npm run build -w @casker/backup-history && node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc && node scripts/write-build-info.mjs && oclif manifest",
     "db:generate": "npm run db:generate -w @casker/backup-history",
     "perf:seed": "node scripts/perf/seed.js",
-    "perf:load": "npm run build && npm run perf:seed && node scripts/perf/bench.js && node scripts/perf/footprint.js && node scripts/perf/report.js",
-    "perf:profile": "npm run build && node scripts/perf/profile.js && node scripts/perf/report.js"
+    "perf:load": "npm run build && npm run perf:seed && node scripts/perf/bench.js && node scripts/perf/footprint.js && node scripts/perf/version.js && node scripts/perf/report.js",
+    "perf:profile": "npm run build && node scripts/perf/profile.js && node scripts/perf/version.js && node scripts/perf/report.js",
+    "load": "npm run perf:load",
+    "profile": "npm run perf:profile",
+    "version": "node scripts/perf/version.js"
   },
   "repository": {
     "type": "git",
