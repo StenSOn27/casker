@@ -35,14 +35,14 @@ history.close();
 ```
 
 `createBackupHistory` opens the file and applies pending migrations. To control the database
-yourself (for example to attach a Drizzle query logger), inject it:
+yourself (for example to attach a Drizzle query logger), inject it through the `sqlite` entry:
 
 ```ts
 import {
   SqliteBackupHistory,
   openHistoryDatabase,
   migrateHistoryDatabase,
-} from '@casker/backup-history';
+} from '@casker/backup-history/sqlite';
 
 const db = openHistoryDatabase('/path/to/data');
 migrateHistoryDatabase(db);
@@ -51,16 +51,24 @@ const history = new SqliteBackupHistory(db, logger);
 
 ## API
 
-| Export                                                                                     | Kind            | Purpose                                               |
-| ------------------------------------------------------------------------------------------ | --------------- | ----------------------------------------------------- |
-| `BackupRecord`, `BackupStatus`                                                             | types           | One stored attempt                                    |
-| `BackupHistory`                                                                            | interface       | `add`, `list`, `close`                                |
-| `BackupHistoryQuery`                                                                       | type            | `status`, `driverType`, `limit` (omit for all)        |
-| `BackupHistoryOptions`, `HistoryLogger`                                                    | types           | Dependencies of `createBackupHistory`                 |
-| `createBackupHistory(options)`                                                             | function        | Open + migrate + wire; the package's composition root |
-| `SqliteBackupHistory`                                                                      | class           | Implementation; takes the database and a logger       |
-| `openHistoryDatabase`, `migrateHistoryDatabase`, `closeHistoryDatabase`, `HistoryDatabase` | functions, type | Lower-level database access                           |
-| `MIGRATIONS_DIR`                                                                           | constant        | Folder of the SQL migrations                          |
+Main entry `@casker/backup-history`: the contract casker depends on.
+
+| Export                                  | Kind      | Purpose                                               |
+| --------------------------------------- | --------- | ----------------------------------------------------- |
+| `BackupRecord`, `BackupStatus`          | types     | One stored attempt                                    |
+| `BackupHistory`                         | interface | `add`, `list`, `close`                                |
+| `BackupHistoryQuery`                    | type      | `status`, `driverType`, `limit` (omit for all)        |
+| `BackupHistoryOptions`, `HistoryLogger` | types     | Dependencies of `createBackupHistory`                 |
+| `createBackupHistory(options)`          | function  | Open + migrate + wire; the package's composition root |
+
+Entry `@casker/backup-history/sqlite`: the SQLite implementation, for injecting your own database
+(package tests, `scripts/perf/explain.js`).
+
+| Export                                                                                     | Kind            | Purpose                                         |
+| ------------------------------------------------------------------------------------------ | --------------- | ----------------------------------------------- |
+| `SqliteBackupHistory`                                                                      | class           | Implementation; takes the database and a logger |
+| `openHistoryDatabase`, `migrateHistoryDatabase`, `closeHistoryDatabase`, `HistoryDatabase` | functions, type | Lower-level database access                     |
+| `MIGRATIONS_DIR`                                                                           | constant        | Folder of the SQL migrations                    |
 
 ## Development
 

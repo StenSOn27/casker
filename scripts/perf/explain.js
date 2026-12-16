@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { drizzle } from 'drizzle-orm/node-sqlite';
-import { SqliteBackupHistory } from '@casker/backup-history';
+import { SqliteBackupHistory } from '@casker/backup-history/sqlite';
 import { PERF_DATA_DIR, percentile, writeJson } from './lib.js';
 
 const outDir = resolve(process.env.PERF_OUT_DIR || 'bench/results/baseline');

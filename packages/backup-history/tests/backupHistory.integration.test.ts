@@ -5,13 +5,11 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createBackupHistory,
-  migrateHistoryDatabase,
-  openHistoryDatabase,
-  SqliteBackupHistory,
   type BackupHistory,
   type BackupRecord,
   type BackupStatus,
 } from '../src/index.js';
+import { migrateHistoryDatabase, openHistoryDatabase, SqliteBackupHistory } from '../src/sqlite.js';
 
 /** A record with a controlled creation time (minutes after a fixed origin). */
 function record(
