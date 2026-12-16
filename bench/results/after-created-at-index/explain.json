@@ -18,7 +18,8 @@
       "params": [10],
       "rowsReturned": 10,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 0.085
     },
@@ -28,7 +29,8 @@
       "params": [50],
       "rowsReturned": 50,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 0.207
     },
@@ -38,7 +40,8 @@
       "params": ["failed", 10],
       "rowsReturned": 10,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 0.112
     },
@@ -48,7 +51,8 @@
       "params": ["mysql", 10],
       "rowsReturned": 10,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 0.092
     },
@@ -58,7 +62,8 @@
       "params": ["failed", "mysql", 10],
       "rowsReturned": 10,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 0.142
     },
@@ -68,7 +73,8 @@
       "params": [],
       "rowsReturned": 10000,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 29.801
     },
@@ -78,7 +84,8 @@
       "params": ["failed"],
       "rowsReturned": 968,
       "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
-      "fullScan": true,
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
       "tempSort": false,
       "sqlP50Ms": 5.954
     }

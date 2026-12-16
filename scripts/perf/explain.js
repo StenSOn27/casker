@@ -70,7 +70,11 @@ for (const [label, run] of cases) {
     params,
     rowsReturned: rows.length,
     plan,
-    fullScan: plan.some((d) => /^SCAN backup_result\b/.test(d)),
+    // `SCAN t USING INDEX i` walks the index in order and stops at LIMIT, so only
+    // a SCAN without an index is a full table scan.
+    fullScan: plan.some((d) => /^SCAN backup_result\b/.test(d) && !/\bUSING\b.*\bINDEX\b/.test(d)),
+    indexUsed:
+      plan.map((d) => d.match(/\bUSING (?:COVERING )?INDEX (\S+)/)?.[1]).find(Boolean) ?? null,
     tempSort: plan.some((d) => d.includes('USE TEMP B-TREE FOR ORDER BY')),
     sqlP50Ms: Number(percentile(times, 50).toFixed(3)),
   });

@@ -15,6 +15,7 @@
       "rowsReturned": 10,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 6.005
     },
@@ -25,6 +26,7 @@
       "rowsReturned": 50,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 12.088
     },
@@ -35,6 +37,7 @@
       "rowsReturned": 10,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 1.852
     },
@@ -45,6 +48,7 @@
       "rowsReturned": 10,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 4.026
     },
@@ -55,6 +59,7 @@
       "rowsReturned": 10,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 1.225
     },
@@ -65,6 +70,7 @@
       "rowsReturned": 10000,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 30.462
     },
@@ -75,6 +81,7 @@
       "rowsReturned": 968,
       "plan": ["SCAN backup_result", "USE TEMP B-TREE FOR ORDER BY"],
       "fullScan": true,
+      "indexUsed": null,
       "tempSort": true,
       "sqlP50Ms": 3.657
     }
