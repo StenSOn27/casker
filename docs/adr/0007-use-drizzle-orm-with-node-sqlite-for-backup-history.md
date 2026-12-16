@@ -135,6 +135,11 @@ not in the dependencies.
 
 ## More Information
 
+- Partly superseded by
+  [ADR-0010](0010-extract-backup-history-into-workspace-package.md): the schema, the migrations and
+  the connection moved into the `@casker/backup-history` workspace package. Migrations are read from
+  the package and are no longer copied into `dist`, and `DataSource` was replaced by
+  `createBackupHistory()`. The choice of Drizzle with `node:sqlite` still stands.
 - Related: [ADR-0002](0002-use-vertical-slices-with-clean-architecture-layers.md) (where the
   database connection is created and how repositories receive it)
 - Related: [ADR-0003](0003-use-bootstrap-composition-root-with-manual-wiring.md) (the composition

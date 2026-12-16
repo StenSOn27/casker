@@ -1,0 +1,93 @@
+{
+  "dbPath": "/Users/taras/projects/casker/.perf-data/data/casker.db",
+  "totalRows": 10000,
+  "indexes": [
+    {
+      "name": "sqlite_autoindex_backup_result_1",
+      "sql": "(auto, PRIMARY KEY)"
+    },
+    {
+      "name": "backup_result_created_at_idx",
+      "sql": "CREATE INDEX `backup_result_created_at_idx` ON `backup_result` (`created_at`)"
+    }
+  ],
+  "queries": [
+    {
+      "label": "list (default --limit 10)",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" order by \"backup_result\".\"created_at\" desc limit ?",
+      "params": [10],
+      "rowsReturned": 10,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 0.083
+    },
+    {
+      "label": "list --limit 50",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" order by \"backup_result\".\"created_at\" desc limit ?",
+      "params": [50],
+      "rowsReturned": 50,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 0.2
+    },
+    {
+      "label": "list --status failed",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" where \"backup_result\".\"status\" = ? order by \"backup_result\".\"created_at\" desc limit ?",
+      "params": ["failed", 10],
+      "rowsReturned": 10,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 0.111
+    },
+    {
+      "label": "list --driver mysql",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" where \"backup_result\".\"driverType\" = ? order by \"backup_result\".\"created_at\" desc limit ?",
+      "params": ["mysql", 10],
+      "rowsReturned": 10,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 0.089
+    },
+    {
+      "label": "list --status failed --driver mysql",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" where ((\"backup_result\".\"status\" = ?) and (\"backup_result\".\"driverType\" = ?)) order by \"backup_result\".\"created_at\" desc limit ?",
+      "params": ["failed", "mysql", 10],
+      "rowsReturned": 10,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 0.141
+    },
+    {
+      "label": "list --all",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" order by \"backup_result\".\"created_at\" desc",
+      "params": [],
+      "rowsReturned": 10000,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 29.143
+    },
+    {
+      "label": "list --all --status failed",
+      "sql": "select \"id\", \"driverType\", \"filePath\", \"sizeBytes\", \"status\", \"name\", \"errorMessage\", \"created_at\" from \"backup_result\" where \"backup_result\".\"status\" = ? order by \"backup_result\".\"created_at\" desc",
+      "params": ["failed"],
+      "rowsReturned": 968,
+      "plan": ["SCAN backup_result USING INDEX backup_result_created_at_idx"],
+      "fullScan": false,
+      "indexUsed": "backup_result_created_at_idx",
+      "tempSort": false,
+      "sqlP50Ms": 5.882
+    }
+  ]
+}

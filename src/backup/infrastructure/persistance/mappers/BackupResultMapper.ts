@@ -1,23 +1,23 @@
+import type { BackupRecord } from '@casker/backup-history';
 import type { DriverType } from '../../../../shared/domain/value-objects/ConnectionConfig.js';
 import { BackupResult } from '../../../domain/entities/BackupResult.js';
-import type { Status } from '../../../domain/entities/BackupResult.js';
-import type { BackupResultRow } from '../entities/BackupResultModel.js';
 
+/** Maps the domain entity to the backup-history package's record and back. */
 export class BackupResultMapper {
-  static toDomain(row: BackupResultRow): BackupResult {
+  static toDomain(record: BackupRecord): BackupResult {
     return BackupResult.reconstitute(
-      row.id,
-      row.driverType as DriverType,
-      row.filePath,
-      row.sizeBytes,
-      row.status as Status,
-      row.name,
-      new Date(row.createdAt),
-      row.errorMessage ?? undefined,
+      record.id,
+      record.driverType as DriverType,
+      record.filePath,
+      record.sizeBytes,
+      record.status,
+      record.name,
+      record.createdAt,
+      record.errorMessage,
     );
   }
 
-  static toPersistence(entity: BackupResult): BackupResultRow {
+  static toRecord(entity: BackupResult): BackupRecord {
     return {
       id: entity.getId(),
       driverType: entity.getDriverType(),
@@ -25,8 +25,8 @@ export class BackupResultMapper {
       sizeBytes: entity.getSizeBytes(),
       status: entity.getStatus(),
       name: entity.getName(),
-      errorMessage: entity.getErrorMessage() ?? null,
-      createdAt: entity.getCreatedAt().toISOString(),
+      createdAt: entity.getCreatedAt(),
+      errorMessage: entity.getErrorMessage(),
     };
   }
 }

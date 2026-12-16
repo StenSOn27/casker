@@ -16,13 +16,16 @@ function currentUser(): string {
 export abstract class HandlerCliCommand<TFlags, TInput, TResult> extends Command {
   protected abstract parseFlags(): Promise<TFlags>;
   protected abstract toInput(flags: TFlags): TInput;
-  protected abstract createHandler(): Handler<TInput, TResult>;
+  // May be async so the composition root (and its heavy dependencies) is only
+  // imported for the command that actually runs.
+  protected abstract createHandler(): Handler<TInput, TResult> | Promise<Handler<TInput, TResult>>;
   protected abstract onSuccess(result: TResult, flags: TFlags): void;
 
   async run(): Promise<void> {
     await processContext.run({ processId: randomUUID(), user: currentUser() }, async () => {
       const flags = await this.parseFlags();
-      const result = await this.createHandler().handle(this.toInput(flags));
+      const handler = await this.createHandler();
+      const result = await handler.handle(this.toInput(flags));
       this.onSuccess(result, flags);
     });
   }
