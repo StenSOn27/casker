@@ -4,7 +4,6 @@ import type { CreateBackupCommand } from '../../application/commands/CreateBacku
 import type { ExecutionTarget } from '../../../shared/domain/factories/CommandExecutorFactory.js';
 import type { DriverType } from '../../../shared/domain/value-objects/ConnectionConfig.js';
 import { HandlerCliCommand } from '../../../shared/presentation/cli/HandlerCliCommand.js';
-import { manifestSafeConstraints } from '../../../shared/presentation/cli/manifestSafeConstraints.js';
 
 const flags = {
   type: Flags.custom<DriverType>({
@@ -46,13 +45,13 @@ export default abstract class CreateBackupCliCommand extends HandlerCliCommand<
     'Create a backup of the specified database connection and save it to the output directory';
   static override flags = flags;
 
-  static constraints: (typeof Command)['constraints'] = manifestSafeConstraints([
+  static constraints: (typeof Command)['constraints'] = [
     Constraints.flag('execution')
       .is.dependentOn('container')
       .when.thisIsTrue((flags): boolean => {
         return flags.execution === 'docker';
       }),
-  ]);
+  ];
 
   protected async parseFlags(): Promise<CreateBackupFlags> {
     return (await this.parse(CreateBackupCliCommand)).flags;

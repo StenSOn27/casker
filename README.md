@@ -196,8 +196,7 @@ DESCRIPTION
 # Backup history
 
 Every backup attempt, successful or failed, is recorded in a SQLite database named `casker.db` in
-the user data directory of your operating system (or in `CASKER_DATA_DIR`, if set). Storage lives in
-the workspace package [`@casker/backup-history`](packages/backup-history/README.md).
+the user data directory of your operating system.
 
 # Development
 
@@ -209,12 +208,12 @@ npm run build
 node dist/bootstrap/bin/run.js --help
 ```
 
-| Script                | Description                                                                  |
-| --------------------- | ---------------------------------------------------------------------------- |
-| `npm run build`       | Build `@casker/backup-history`, then compile the CLI into `dist`             |
-| `npm run lint`        | Run ESLint                                                                   |
-| `npm run format`      | Format the code with Prettier                                                |
-| `npm run db:generate` | Generate a history migration with drizzle-kit (in `packages/backup-history`) |
+| Script                | Description                                    |
+| --------------------- | ---------------------------------------------- |
+| `npm run build`       | Compile TypeScript into `dist`                 |
+| `npm run lint`        | Run ESLint                                     |
+| `npm run format`      | Format the code with Prettier                  |
+| `npm run db:generate` | Generate a database migration with drizzle-kit |
 
 ## Tests
 

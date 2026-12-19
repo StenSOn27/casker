@@ -4,7 +4,6 @@ import chalk from 'chalk';
 import type { RestoreCommand } from '../../application/commands/RestoreCommand.js';
 import type { DriverType } from '../../../shared/domain/value-objects/ConnectionConfig.js';
 import { HandlerCliCommand } from '../../../shared/presentation/cli/HandlerCliCommand.js';
-import { manifestSafeConstraints } from '../../../shared/presentation/cli/manifestSafeConstraints.js';
 
 const flags = {
   type: Flags.custom<DriverType>({
@@ -45,13 +44,13 @@ export default abstract class RestoreCliCommand extends HandlerCliCommand<
   static override description = 'Restore database from a backup file';
   static override flags = flags;
 
-  static constraints: (typeof Command)['constraints'] = manifestSafeConstraints([
+  static constraints: (typeof Command)['constraints'] = [
     Constraints.flag('execution')
       .is.dependentOn('container')
       .when.thisIsTrue((flags): boolean => {
         return flags.execution === 'docker';
       }),
-  ]);
+  ];
 
   protected async parseFlags(): Promise<RestoreFlags> {
     return (await this.parse(RestoreCliCommand)).flags;

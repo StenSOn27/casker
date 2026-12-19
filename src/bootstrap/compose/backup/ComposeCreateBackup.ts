@@ -4,14 +4,14 @@ import { BackupResultRepositoryImpl } from '../../../backup/infrastructure/persi
 import type { CommandHandler } from '../../../shared/application/handlers/CommandHandler.js';
 import type { CommandExecutorFactory } from '../../../shared/domain/factories/CommandExecutorFactory.js';
 import type { CreateBackupCommand } from '../../../backup/application/commands/CreateBackupCommand.js';
-import { getBackupHistory } from '../../history.js';
+import { dataSource } from '../../hooks/init/ApplicationInitialize.js';
 import { LoggerImpl } from '../../../shared/infrastructure/logger/LoggerImpl.js';
 
 export function composeCreateBackupHandler(
   executorFactory: CommandExecutorFactory,
 ): CommandHandler<CreateBackupCommand, string> {
   const logger = new LoggerImpl();
-  const repository = new BackupResultRepositoryImpl(getBackupHistory());
+  const repository = new BackupResultRepositoryImpl(dataSource.getDatabase(), logger);
   const engineFactory = new BackupEngineFactoryImpl(logger);
 
   return new CreateBackupCommandHandler(repository, engineFactory, executorFactory, logger);

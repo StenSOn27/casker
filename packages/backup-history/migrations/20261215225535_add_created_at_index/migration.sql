@@ -1,1 +1,0 @@
-CREATE INDEX `backup_result_created_at_idx` ON `backup_result` (`created_at`);
