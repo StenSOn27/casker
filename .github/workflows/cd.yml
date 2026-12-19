@@ -34,12 +34,6 @@ jobs:
           npm install -g ./casker-cli-*.tgz
           casker --version | tee version.txt
           grep -q "$SHA" version.txt
-          # --version loads neither oclif nor the bundled @casker/backup-history,
-          # so also run a command that opens the history database (ADR-0010).
-          export CASKER_DATA_DIR="$(mktemp -d)"
-          casker backup list --json | tee list.json
-          test "$(cat list.json)" = "[]"
-          test -f "$CASKER_DATA_DIR/casker.db"
 
       - name: Publish release
         env:

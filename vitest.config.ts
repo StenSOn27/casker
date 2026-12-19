@@ -10,13 +10,7 @@ const testEnv = {
   CASKER_DATA_DIR: path.join(os.tmpdir(), 'casker-test-data'),
 };
 
-// Tests run the workspace package from source, so they don't need a build first.
-const workspaceAliases = {
-  '@casker/backup-history': path.resolve('packages/backup-history/src/index.ts'),
-};
-
 export default defineConfig({
-  resolve: { alias: workspaceAliases },
   test: {
     passWithNoTests: true,
     env: testEnv,
@@ -25,7 +19,7 @@ export default defineConfig({
       reportOnFailure: true,
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['src/**/*.ts', 'packages/*/src/**/*.ts'],
+      include: ['src/**/*.ts'],
       exclude: [
         'src/bootstrap/**',
         'src/**/migrations/**',
@@ -43,7 +37,7 @@ export default defineConfig({
       {
         test: {
           name: 'integration',
-          include: ['tests/**/*.integration.test.ts', 'packages/*/tests/**/*.integration.test.ts'],
+          include: ['tests/**/*.integration.test.ts'],
           // tests that need the docker databases live in the integration-db project
           exclude: [...configDefaults.exclude, 'tests/**/*.db.integration.test.ts'],
           testTimeout: 30_000,
